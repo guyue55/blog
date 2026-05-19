@@ -1,0 +1,32 @@
+---
+title: Mac 上 Docker 删除镜像后为什么没有释放磁盘空间
+description: 记录 Docker Desktop 磁盘镜像、容器、卷、Build Cache 与系统空间回收的排查过程。
+date: 2026-05-18
+tags: [Docker, Mac, DevOps, 排障]
+category: 工程实践
+status: evergreen
+difficulty: intermediate
+aiAssistLevel: light
+cover: /images/covers/docs.svg
+relatedProjects: [古月居]
+relatedArticles: [博客应该是个人创作操作系统]
+---
+
+## 问题背景
+
+在 Mac 上删除 Docker 镜像、容器后，系统可用空间没有明显恢复。
+
+这通常不是镜像没有删除，而是 Docker Desktop 使用的虚拟磁盘镜像没有立即收缩。
+
+## 常用命令
+
+```bash
+docker system df
+docker system prune -a
+docker builder prune
+docker volume prune
+```
+
+## 复盘
+
+这类问题适合沉淀成技术文档，因为它不是单个命令的问题，而是 Docker Desktop 存储模型的问题。

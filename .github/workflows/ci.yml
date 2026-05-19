@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SITE_URL: https://guyue55.github.io
+  SITE_BASE: /blog
+  PUBLIC_SITE_ROOT: https://guyue55.github.io/blog
+  PUBLIC_PROJECT_SLUG: blog
+
+jobs:
+  quality:
+    name: Quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm run deps:install
+
+      - name: Check command reference
+        run: npm run docs:commands:check
+
+      - name: Check repository standards
+        run: npm run repo:standards:check
+
+      - name: Check full surface adaptation
+        run: npm run surface:adaptation:check
+
+      - name: Check theme workflow
+        run: npm run theme:workflow
+
+      - name: Run full CI
+        run: npm run ci

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { sortByDate } from '../../lib/content/sort';
+import { toListingExplorerItem } from '../../lib/content/frontmatter';
+
+const rawEntries = sortByDate(await getCollection('projects'));
+const entries = rawEntries.map((entry) => toListingExplorerItem('projects', entry, '项目作品集'));
+---
+<BaseLayout title="项目作品集｜古月居" description="展示做过、正在做和正在构想的产品与项目。">
+  <PageHero eyebrow="PROJECTS" title="项目作品集" desc="展示做过、正在做和正在构想的产品与项目。" tone="project" />
+
+  <VisualStoryPanel
+    eyebrow="PROJECT STUDIO"
+    title="把想法做成能被使用的东西"
+    desc="项目不只是功能清单，也包含动机、取舍、视觉、迭代和复盘。这里把作品放进更像工作室的图文空间。"
+    image="/images/covers/projects.svg"
+    href={'/projects/blog'}
+    cta="查看代表项目"
+    tone="project"
+    reverse
+    cards={[
+      { title: '正在构建', desc: '从个人博客到创作操作系统，持续打磨信息架构和体验。', image: '/images/covers/projects.svg', href: '/projects/blog', label: 'BUILDING' },
+      { title: '产品构想', desc: '把品牌、内容、AI 能力和产品形态一起推演。', image: '/images/covers/reviews.svg', href: '/reviews', label: 'PRODUCT' },
+      { title: '原型实验', desc: '用小工具快速验证想法，让灵感更早进入真实使用。', image: '/images/covers/ai-lab.svg', href: '/ai-lab', label: 'PROTOTYPE' },
+    ]}
+  />
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title="项目浏览" />
+    </div>
+  </section>
+</BaseLayout>

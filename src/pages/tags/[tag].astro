@@ -1,0 +1,54 @@
+---
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { resolveCover } from '../../lib/images/assets';
+import { getAllContentEntries, getAllTags, collectionLabel } from '../../lib/content/taxonomy';
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+const matched = (await getAllContentEntries()).filter((item) => item.tags.includes(tag));
+
+const entries = matched.map((item) => ({
+  href: item.href,
+  title: item.title,
+  description: item.description,
+  date: item.date.toISOString(),
+  year: item.date.getFullYear(),
+  tags: item.tags,
+  status: item.status,
+  type: collectionLabel(item.collection),
+  cover: resolveCover(undefined, item.collection),
+}));
+---
+<BaseLayout title={`#${tag}｜古月居`} description={`所有带有 ${tag} 标签的内容。`}>
+  <PageHero eyebrow="TAG" title={`#${tag}`} desc={`这里收集了所有带有「${tag}」标签的内容。`} tone="garden" />
+
+  <VisualStoryPanel
+    eyebrow="TAG COLLECTION"
+    title={`围绕「${tag}」继续探索`}
+    desc="标签聚合页适合从一个主题横向浏览内容。这里会把不同栏目中拥有同一标签的文章、项目、灵感和记录放在一起。"
+    image="/images/covers/garden.svg"
+    href={'/tags'}
+    cta="返回全部标签"
+    tone="garden"
+    cards={[
+      { title: '跨栏目浏览', desc: '同一个标签可能连接技术、项目、AI 与生活。', image: '/images/covers/docs.svg', label: 'CROSS' },
+      { title: '继续筛选', desc: '可以继续用年份、状态或关键词收窄范围。', image: '/images/covers/ideas.svg', label: 'FILTER' },
+    ]}
+  />
+
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title={`#${tag} 内容`} />
+    </div>
+  </section>
+</BaseLayout>

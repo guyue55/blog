@@ -1,0 +1,22 @@
+---
+const { items = [] } = Astro.props;
+---
+{items.length > 0 && (
+  <aside class="toc-card rounded-[1.5rem] border border-black/5 bg-white/45 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+    <p class="mb-3 text-xs font-semibold tracking-[0.18em] text-blue-700 dark:text-blue-300">目录</p>
+    <nav class="grid gap-1 text-sm">
+      {items.map((item) => (
+        <a
+          href={`#${item.slug}`}
+          data-toc-link
+          class:list={[
+            'rounded-xl px-3 py-2 leading-5 text-slate-500 transition hover:bg-white/70 hover:text-slate-950 data-[active=true]:bg-white data-[active=true]:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white dark:data-[active=true]:bg-white/10 dark:data-[active=true]:text-white',
+            item.depth === 3 ? 'ml-3 text-xs opacity-80' : '',
+          ]}
+        >
+          {item.text}
+        </a>
+      ))}
+    </nav>
+  </aside>
+)}

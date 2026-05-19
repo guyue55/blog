@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">MCP Agent</title>
+  <desc id="desc">飞书 MCP 与 ADK Agent 调用链</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f3ff"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0f172a" flood-opacity=".14"/></filter>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#0f172a" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <rect width="1200" height="720" fill="url(#grid)" opacity=".8"/>
+  <circle cx="1030" cy="140" r="180" fill="#c4b5fd" opacity=".32"/>
+  <circle cx="150" cy="610" r="210" fill="#a78bfa" opacity=".18"/>
+  
+  <g filter="url(#shadow)">
+    <rect x="450" y="120" width="560" height="420" rx="44" fill="#fff" opacity=".84"/>
+    <rect x="520" y="210" width="130" height="110" rx="24" fill="#ede9fe"/><rect x="710" y="155" width="130" height="110" rx="24" fill="#dbeafe"/><rect x="810" y="355" width="130" height="110" rx="24" fill="#fef3c7"/>
+    <path d="M650 265h60M775 265c28 50 40 68 75 90M650 300c68 74 108 94 160 110" stroke="#7c3aed" stroke-width="10" stroke-linecap="round" opacity=".55" fill="none"/>
+    <text x="552" y="275" font-size="28" font-family="monospace" fill="#4c1d95">CLI</text><text x="735" y="222" font-size="25" font-family="monospace" fill="#1d4ed8">MCP</text><text x="838" y="424" font-size="25" font-family="monospace" fill="#92400e">ADK</text>
+  </g>
+  <g transform="translate(76 78)">
+    <rect x="0" y="0" width="360" height="88" rx="28" fill="#ffffff" opacity=".72" filter="url(#shadow)"/>
+    <text x="28" y="38" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="8" fill="#312e81">MCP AGENT</text>
+    <text x="28" y="66" font-family="Inter, Arial, sans-serif" font-size="18" fill="#475569">飞书 MCP 与 ADK Agent 调用链</text>
+  </g>
+</svg>

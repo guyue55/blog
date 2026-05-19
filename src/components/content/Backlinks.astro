@@ -1,0 +1,36 @@
+---
+import Badge from '../common/Badge.astro';
+import { collectionLabel } from '../../lib/content/taxonomy';
+import { withBase } from '../../lib/navigation/paths';
+
+const { items = [] } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="mt-5">
+    <details class="group rounded-[1.75rem] border border-black/5 bg-white/40 p-4 shadow-sm transition open:bg-white/60 dark:border-white/10 dark:bg-white/5 dark:open:bg-white/10">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium tracking-[0.18em] text-blue-700 dark:text-blue-300">BACKLINKS</p>
+          <h2 class="mt-1 text-lg font-semibold text-slate-950 dark:text-white">被这些内容提到</h2>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-300">{items.length} 个反向链接，展开查看来源。</p>
+        </div>
+        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+      </summary>
+
+      <div class="mt-4 grid gap-2">
+        {items.map((item) => (
+          <a href={withBase(item.href)} class="flex items-center justify-between gap-4 rounded-2xl bg-white/55 px-4 py-3 transition hover:bg-white dark:bg-white/5 dark:hover:bg-white/10">
+            <div class="min-w-0">
+              <div class="mb-2 flex gap-2">
+                <Badge tone="blue">{collectionLabel(item.collection)}</Badge>
+              </div>
+              <h3 class="line-clamp-1 font-semibold text-slate-950 dark:text-white">{item.title}</h3>
+              <p class="mt-1 line-clamp-1 text-sm text-slate-500 dark:text-slate-300">{item.description}</p>
+            </div>
+            <span class="text-sm text-slate-400">→</span>
+          </a>
+        ))}
+      </div>
+    </details>
+  </section>
+)}

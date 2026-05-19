@@ -1,0 +1,310 @@
+:root {
+  --om-paper: var(--theme-paper, rgba(255, 252, 244, 0.72));
+  --om-paper-line: var(--theme-paper-line, rgba(120, 92, 52, 0.08));
+  --om-ink: rgba(15, 23, 42, 0.84);
+  --om-jade: var(--theme-jade, rgba(71, 132, 114, 0.18));
+  --om-moon: var(--theme-moon, rgba(235, 226, 199, 0.38));
+  --om-tech: var(--theme-tech, rgba(99, 102, 241, 0.16));
+  --om-gold: var(--theme-gold, rgba(203, 161, 82, 0.22));
+}
+
+.dark {
+  --om-paper: rgba(255, 255, 255, 0.045);
+  --om-paper-line: rgba(255, 255, 255, 0.075);
+  --om-ink: rgba(248, 250, 252, 0.86);
+  --om-jade: rgba(94, 234, 212, 0.12);
+  --om-moon: rgba(226, 232, 240, 0.12);
+  --om-tech: rgba(129, 140, 248, 0.16);
+  --om-gold: rgba(251, 191, 36, 0.12);
+}
+
+.om-atmosphere {
+  position: relative;
+  isolation: isolate;
+}
+
+.om-atmosphere::before,
+.om-atmosphere::after {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  content: "";
+}
+
+.om-atmosphere::before {
+  background:
+    radial-gradient(circle at 11% 13%, var(--om-moon), transparent 22rem),
+    radial-gradient(circle at 82% 8%, var(--om-tech), transparent 26rem),
+    radial-gradient(circle at 18% 82%, var(--om-jade), transparent 24rem),
+    radial-gradient(circle at 78% 78%, var(--om-gold), transparent 22rem);
+}
+
+.om-atmosphere::after {
+  z-index: -1;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgba(120, 92, 52, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 92, 52, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.26), transparent 24rem);
+  background-size: 42px 42px, 42px 42px, auto;
+  mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, 0.58), transparent);
+}
+
+.dark .om-atmosphere::after {
+  opacity: 0.24;
+  background-image:
+    linear-gradient(rgba(226, 232, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 50% 20%, rgba(129, 140, 248, 0.12), transparent 24rem);
+}
+
+.om-paper-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--om-paper-line);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.24)),
+    var(--om-paper);
+  box-shadow: 0 18px 54px rgba(15, 23, 42, 0.065);
+  backdrop-filter: blur(18px);
+}
+
+.om-paper-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.24;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.58), transparent 9rem),
+    linear-gradient(120deg, rgba(120, 92, 52, 0.055), transparent 20%, transparent 70%, rgba(59, 130, 246, 0.04));
+}
+
+.dark .om-paper-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.026)),
+    var(--om-paper);
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.26);
+}
+
+.om-title-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.om-title-mark::before {
+  display: inline-block;
+  width: 0.58rem;
+  height: 1.18rem;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(180, 83, 9, 0.72), rgba(59, 130, 246, 0.54));
+  box-shadow: 0 0 24px rgba(180, 83, 9, 0.18);
+  content: "";
+}
+
+.om-ink-line {
+  position: relative;
+}
+
+.om-ink-line::after {
+  display: block;
+  width: min(7rem, 40%);
+  height: 1px;
+  margin-top: 0.8rem;
+  background: linear-gradient(90deg, rgba(120, 92, 52, 0.42), rgba(59, 130, 246, 0.22), transparent);
+  content: "";
+}
+
+.om-hover-lift {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.om-hover-lift:hover {
+  border-color: rgba(120, 92, 52, 0.18);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+}
+
+.dark .om-hover-lift:hover {
+  border-color: rgba(191, 219, 254, 0.18);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+}
+
+.om-tech-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background:
+    linear-gradient(90deg, transparent 0 48%, rgba(99, 102, 241, 0.48) 49%, transparent 50%),
+    linear-gradient(0deg, transparent 0 48%, rgba(120, 92, 52, 0.36) 49%, transparent 50%);
+  background-size: 5.5rem 5.5rem;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 70%);
+}
+
+.om-scroll-reveal {
+  animation: omFadeUp 680ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes omFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .om-atmosphere::before {
+    background:
+      radial-gradient(circle at 15% 5%, var(--om-moon), transparent 18rem),
+      radial-gradient(circle at 88% 8%, var(--om-tech), transparent 18rem),
+      radial-gradient(circle at 20% 86%, var(--om-jade), transparent 18rem);
+  }
+
+  .om-atmosphere::after {
+    background-size: 34px 34px, 34px 34px, auto;
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .om-scroll-reveal,
+  .om-hover-lift {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .om-hover-lift:hover {
+    transform: none !important;
+  }
+}
+
+/* THEME EFFECT VARIANTS v9.0 */
+.om-atmosphere::before {
+  opacity: var(--theme-atmosphere-opacity, 1);
+}
+
+.om-atmosphere::after {
+  opacity: var(--theme-grid-opacity, 0.42);
+}
+
+.om-paper-card {
+  box-shadow: var(--theme-card-shadow, 0 18px 54px rgba(15, 23, 42, 0.065));
+  backdrop-filter: blur(var(--theme-card-blur, 18px));
+}
+
+[data-theme='classic-paper'] .om-atmosphere::after {
+  background-image:
+    linear-gradient(rgba(122, 79, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 79, 42, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 12%, rgba(255, 248, 232, 0.32), transparent 22rem);
+  background-size: 56px 56px, 56px 56px, auto;
+}
+
+[data-theme='classic-paper'] .om-tech-lines {
+  opacity: 0.08;
+  background:
+    linear-gradient(90deg, transparent 0 49%, rgba(122, 79, 42, 0.28) 50%, transparent 51%),
+    linear-gradient(0deg, transparent 0 49%, rgba(122, 79, 42, 0.18) 50%, transparent 51%);
+  background-size: 7rem 7rem;
+}
+
+[data-theme='classic-paper'] .om-title-mark::before {
+  background: linear-gradient(to bottom, rgba(154, 52, 18, 0.82), rgba(122, 79, 42, 0.64));
+}
+
+[data-theme='tech-mist'] .om-atmosphere::after {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 50% 16%, rgba(96, 165, 250, 0.22), transparent 25rem);
+  background-size: 36px 36px, 36px 36px, auto;
+}
+
+[data-theme='tech-mist'] .om-tech-lines {
+  opacity: 0.28;
+  background:
+    linear-gradient(90deg, transparent 0 47%, rgba(37, 99, 235, 0.62) 49%, transparent 51%),
+    linear-gradient(0deg, transparent 0 47%, rgba(14, 165, 233, 0.42) 49%, transparent 51%);
+  background-size: 4.2rem 4.2rem;
+}
+
+[data-theme='tech-mist'] .om-title-mark::before {
+  background: linear-gradient(to bottom, rgba(37, 99, 235, 0.86), rgba(124, 58, 237, 0.68));
+}
+
+[data-theme='forest-calm'] .om-atmosphere::after {
+  background-image:
+    linear-gradient(rgba(63, 122, 91, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 122, 91, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 14%, rgba(211, 222, 190, 0.34), transparent 24rem);
+  background-size: 48px 48px, 48px 48px, auto;
+}
+
+[data-theme='forest-calm'] .om-tech-lines {
+  opacity: 0.1;
+  background:
+    linear-gradient(90deg, transparent 0 49%, rgba(63, 122, 91, 0.38) 50%, transparent 51%),
+    linear-gradient(0deg, transparent 0 49%, rgba(168, 135, 79, 0.22) 50%, transparent 51%);
+  background-size: 6.4rem 6.4rem;
+}
+
+[data-theme='forest-calm'] .om-title-mark::before {
+  background: linear-gradient(to bottom, rgba(63, 122, 91, 0.82), rgba(168, 135, 79, 0.58));
+}
+
+[data-theme='minimal-paper'] .om-atmosphere::before {
+  opacity: 0.35;
+}
+
+[data-theme='minimal-paper'] .om-atmosphere::after {
+  background-image:
+    linear-gradient(rgba(31, 41, 51, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 41, 51, 0.018) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px;
+}
+
+[data-theme='minimal-paper'] .om-tech-lines {
+  opacity: 0.035;
+}
+
+[data-theme='minimal-paper'] .om-paper-card::before {
+  opacity: 0.08;
+}
+
+[data-theme='minimal-paper'] .om-title-mark::before {
+  width: 0.35rem;
+  background: linear-gradient(to bottom, rgba(51, 65, 85, 0.5), rgba(100, 116, 139, 0.32));
+}
+
+[data-motion='calm'] .om-atmosphere::after,
+[data-motion='calm'] .om-tech-lines {
+  opacity: min(var(--theme-grid-opacity, 0.18), 0.16);
+}
+
+[data-motion='immersive'] .om-atmosphere::before {
+  opacity: calc(var(--theme-atmosphere-opacity, 1) * 1.08);
+}
+
+@media (max-width: 640px) {
+  [data-theme='tech-mist'] .om-atmosphere::after,
+  [data-theme='classic-paper'] .om-atmosphere::after,
+  [data-theme='forest-calm'] .om-atmosphere::after,
+  [data-theme='minimal-paper'] .om-atmosphere::after {
+    opacity: min(var(--theme-grid-opacity, 0.22), 0.2);
+    background-size: 38px 38px, 38px 38px, auto;
+  }
+
+  [data-theme='minimal-paper'] .om-atmosphere::after {
+    background-size: 52px 52px, 52px 52px;
+  }
+}

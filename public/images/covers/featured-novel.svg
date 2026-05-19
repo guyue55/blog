@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Novel Editor</title>
+  <desc id="desc">静态 AI 小说重构编辑器</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0f172a" flood-opacity=".14"/></filter>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#0f172a" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <rect width="1200" height="720" fill="url(#grid)" opacity=".8"/>
+  <circle cx="1030" cy="140" r="180" fill="#ddd6fe" opacity=".32"/>
+  <circle cx="150" cy="610" r="210" fill="#f59e0b" opacity=".18"/>
+  
+  <g filter="url(#shadow)">
+    <rect x="440" y="105" width="580" height="450" rx="44" fill="#fff" opacity=".86"/>
+    <rect x="500" y="165" width="210" height="320" rx="24" fill="#fffbeb"/><rect x="750" y="165" width="210" height="320" rx="24" fill="#f5f3ff"/>
+    <path d="M535 220h130M535 260h105M535 300h145M535 340h95M535 380h130" stroke="#d97706" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+    <path d="M785 220h120M785 260h90M785 300h135M785 340h105M785 380h125" stroke="#7c3aed" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+    <circle cx="730" cy="325" r="28" fill="#111827"/><path d="M720 325h20M730 315v20" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(76 78)">
+    <rect x="0" y="0" width="360" height="88" rx="28" fill="#ffffff" opacity=".72" filter="url(#shadow)"/>
+    <text x="28" y="38" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="8" fill="#7c2d12">NOVEL EDITOR</text>
+    <text x="28" y="66" font-family="Inter, Arial, sans-serif" font-size="18" fill="#475569">静态 AI 小说重构编辑器</text>
+  </g>
+</svg>

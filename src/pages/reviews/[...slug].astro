@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { getRelatedContent, getBacklinks } from '../../lib/relations';
+import { getNormalizedCollection } from '../../lib/content/query';
+import { getAdjacentEntries } from '../../lib/content/adjacent';
+import { buildTocFromHeadings } from '../../lib/content/toc';
+import {
+  readCover,
+  readDate,
+  readDescription,
+  readImage,
+  readStatus,
+  readTags,
+  readTitle,
+  toRelationInput,
+} from '../../lib/content/frontmatter';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('reviews');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const title = readTitle(entry);
+const description = readDescription(entry);
+const date = readDate(entry);
+const tags = readTags(entry);
+const cover = readCover(entry);
+const image = readImage(entry);
+
+const related = await getRelatedContent(toRelationInput('reviews', entry));
+const backlinks = await getBacklinks(title, entry.slug);
+const collectionEntries = await getNormalizedCollection('reviews');
+const adjacent = getAdjacentEntries(collectionEntries, entry.slug);
+const toc = buildTocFromHeadings(headings ?? []);
+---
+<ContentLayout
+  title={title}
+  description={description}
+  date={date}
+  tags={tags}
+  status={readStatus(entry)}
+  collection="reviews"
+  cover={cover}
+  image={image}
+  related={related}
+  backlinks={backlinks}
+  toc={toc}
+  previous={adjacent.previous}
+  next={adjacent.next}
+>
+  <Content />
+</ContentLayout>

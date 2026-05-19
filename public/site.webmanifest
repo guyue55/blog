@@ -1,0 +1,17 @@
+{
+  "name": "古月居",
+  "short_name": "古月居",
+  "description": "一个软件开发者在 AI 时代的生活、代码、产品与奇思妙想。",
+  "start_url": "/blog/",
+  "display": "standalone",
+  "background_color": "#F8F5ED",
+  "theme_color": "#10141C",
+  "icons": [
+    {
+      "src": "/blog/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ],
+  "scope": "/blog/"
+}

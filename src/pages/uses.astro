@@ -1,0 +1,53 @@
+---
+import VisualStoryPanel from '../components/common/VisualStoryPanel.astro';
+import PageHero from '../components/common/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const groups = [
+  { title: '开发工具', desc: '日常开发、调试、发布和自动化。', items: ['VS Code / Cursor', 'Terminal', 'GitHub CLI', 'Docker Desktop'] },
+  { title: 'AI 工具链', desc: '用于写作、开发、Agent 实验和产品原型。', items: ['ChatGPT', 'Codex CLI', 'Gemini CLI', 'MCP / Agent'] },
+  { title: '网站技术栈', desc: '古月居当前使用的静态站技术。', items: ['Astro', 'MDX', 'Tailwind CSS', 'TypeScript'] },
+  { title: '内容系统', desc: '组织长期创作的内容模型。', items: ['技术文档', '项目复盘', '灵感碎片', '数字花园'] },
+];
+---
+<BaseLayout title="我的工具箱｜古月居" description="整理常用的软件、设备、CLI、AI 工具和工作流。">
+  <PageHero eyebrow="USES" title="我的工具箱" desc="这里记录我常用的软件、开发工具、AI 工具、内容系统和工作流。" tone="tech" />
+
+  <VisualStoryPanel
+    eyebrow="WORKBENCH"
+    title="工具不是清单，而是工作方式"
+    desc="Uses 页面记录我如何用工具组织开发、写作、AI 实验和内容维护。它应该帮助读者理解我的工作流，而不是只看软件名称。"
+    image="/images/covers/docs.svg"
+    href={'/docs'}
+    cta="查看技术文档"
+    tone="tech"
+    cards={[
+      { title: '开发工具', desc: '代码、调试、发布和自动化。', image: '/images/covers/docs.svg', label: 'DEV' },
+      { title: 'AI 工具链', desc: '写作、开发、Agent 实验和产品原型。', image: '/images/covers/ai-lab.svg', href: '/ai-lab', label: 'AI' },
+      { title: '内容系统', desc: '把长期创作变成可维护结构。', image: '/images/covers/garden.svg', href: '/garden', label: 'SYSTEM' },
+    ]}
+  />
+
+  <section class="mx-auto editorial-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {groups.map((group, index) => (
+        <details class="group rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm transition open:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:open:bg-white/10" open={index === 0}>
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-semibold text-slate-950 dark:text-white">{group.title}</h2>
+              <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-300">{group.desc}</p>
+            </div>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+          </summary>
+
+          <div class="mt-5 grid gap-2">
+            {group.items.map((item) => (
+              <div class="rounded-2xl bg-white/70 px-4 py-3 text-sm text-slate-600 dark:bg-white/5 dark:text-slate-300">{item}</div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

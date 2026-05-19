@@ -1,0 +1,71 @@
+---
+import Badge from '../common/Badge.astro';
+import { withBase } from '../../lib/navigation/paths';
+
+const visualMoments = [
+  { title: '生活切片', image: '/images/covers/home-life-scene.svg', label: '窗边、咖啡和月光', href: '/life' },
+  { title: '工程文档', image: '/images/covers/featured-docker.svg', label: '把排障写成经验', href: '/docs' },
+  { title: '数字花园', image: '/images/covers/home-garden-links.svg', label: '内容之间的连接', href: '/garden' },
+];
+
+const codeSnippet = `const garden = createQuietSystem({
+  mood: 'moonlight',
+  code: true,
+  product: true,
+  ai: 'native',
+  life: 'warm'
+})`;
+---
+<div class="om-paper-card relative overflow-hidden rounded-[1.5rem] border border-black/5 bg-white/58 p-3 shadow-xl shadow-slate-900/8 backdrop-blur dark:border-white/10 dark:bg-white/5 md:rounded-[2rem] md:p-4">
+  <div class="grid gap-3">
+    <p class="sr-only">eastern-modern AI Native Workflow</p>
+    <div class="grid gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)]">
+      <a href={withBase('/life')} class="group relative min-h-64 overflow-hidden rounded-[1.35rem] border border-white/70 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+        <img src={withBase('/images/covers/home-life-scene.svg')} alt="窗边、咖啡、植物和代码组成的生活工作台" class="h-full min-h-64 w-full object-cover transition duration-500 motion-safe:group-hover:scale-[1.02]" loading="eager" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/38 via-transparent to-white/5"></div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <Badge tone="green">Moon life</Badge>
+          <h2 class="mt-3 text-xl font-semibold text-white">窗边、咖啡、植物和代码</h2>
+          <p class="mt-2 text-sm leading-6 text-white/82">技术博客也应该留住生活的光线。</p>
+        </div>
+      </a>
+
+      <div class="grid gap-3">
+        <div class="rounded-[1.35rem] border border-slate-200/80 bg-slate-950/95 p-4 text-sm text-slate-100 shadow-sm dark:border-white/10 lg:min-h-0">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="h-3 w-3 rounded-full bg-red-400"></span>
+            <span class="h-3 w-3 rounded-full bg-yellow-400"></span>
+            <span class="h-3 w-3 rounded-full bg-green-400"></span>
+            <span class="ml-2 text-xs text-slate-400">moon-garden.ts</span>
+          </div>
+          <pre class="max-h-44 overflow-hidden font-mono text-xs leading-6 text-blue-100"><code>{codeSnippet}</code></pre>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <a href={withBase('/docs')} class="rounded-[1.35rem] border border-black/5 bg-white/72 p-4 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+            <Badge tone="blue">Docs</Badge>
+            <p class="mt-4 text-sm font-semibold leading-6 text-slate-950 dark:text-white">把问题写成文档</p>
+            <p class="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-300">工程经验沉淀下来。</p>
+          </a>
+          <a href={withBase('/ideas')} class="rounded-[1.35rem] border border-amber-100 bg-amber-50/80 p-4 shadow-sm transition hover:bg-amber-50 dark:border-amber-300/10 dark:bg-amber-300/10">
+            <Badge tone="warm">Idea</Badge>
+            <p class="mt-4 text-sm font-semibold leading-6 text-slate-950 dark:text-white">把灵感养成作品</p>
+            <p class="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-200">慢慢生长，不急。</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-3" aria-label="首页图文入口">
+      {visualMoments.map((item) => (
+        <a href={withBase(item.href)} class="group overflow-hidden rounded-[1.25rem] border border-black/5 bg-white/72 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+          <img src={withBase(item.image)} alt={item.label} class="h-24 w-full object-cover transition duration-500 motion-safe:group-hover:scale-[1.02]" loading="lazy" />
+          <div class="p-3">
+            <p class="text-xs text-slate-500 dark:text-slate-300">{item.title}</p>
+            <p class="mt-1 line-clamp-1 text-sm font-semibold text-slate-900 dark:text-white">{item.label}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+---
+import VisualStoryPanel from '../components/common/VisualStoryPanel.astro';
+import PageHero from '../components/common/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentDashboard from '../components/archive/ContentDashboard.astro';
+import { getAllContentEntries, collectionLabel } from '../lib/content/taxonomy';
+import { buildDashboardSummary } from '../lib/content/dashboard';
+import { withBase } from '../lib/navigation/paths';
+
+const entries = await getAllContentEntries();
+const summary = buildDashboardSummary(entries);
+
+const groupedByYear = new Map<number, typeof entries>();
+for (const entry of entries) {
+  const year = entry.date.getFullYear();
+  if (!groupedByYear.has(year)) groupedByYear.set(year, []);
+  groupedByYear.get(year).push(entry);
+}
+
+const years = [...groupedByYear.entries()].sort((a, b) => b[0] - a[0]);
+---
+<BaseLayout title="全部归档｜古月居" description="按年份、栏目、标签和状态回溯古月居的全部内容。">
+  <PageHero eyebrow="ARCHIVE" title="全部归档" desc="按年份、栏目、标签和状态回溯所有内容，观察这座数字花园如何慢慢生长。" tone="garden" />
+
+  <VisualStoryPanel
+    eyebrow="CONTENT MAP"
+    title="从时间里看见内容生长"
+    desc="归档页不是仓库清单，而是一个回看路径：你可以从年份、栏目、状态和标签进入，找到每段内容当时的上下文。"
+    image="/images/covers/garden.svg"
+    href={'/timeline'}
+    cta="查看生长轨迹"
+    tone="garden"
+    cards={[
+      { title: '按年份回看', desc: '适合回顾某个阶段集中写了什么。', image: '/images/covers/docs.svg', label: 'YEAR' },
+      { title: '按状态浏览', desc: '区分种子、发芽、生长和常青内容。', image: '/images/covers/ideas.svg', href: '/status', label: 'STATUS' },
+      { title: '按标签进入', desc: '让主题之间的连接更容易被发现。', image: '/images/covers/garden.svg', href: '/tags', label: 'TAGS' },
+    ]}
+  />
+
+  <section class="mx-auto editorial-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+
+    <div class="grid gap-6">
+      <ContentDashboard summary={summary} />
+
+      <section class="grid gap-4">
+        {years.map(([year, items], index) => (
+          <details
+            id={`year-${year}`}
+            class="group rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm dark:border-white/10 dark:bg-white/5"
+            open={index === 0}
+          >
+            <summary class="flex cursor-pointer list-none items-end justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold tracking-[0.18em] text-blue-700 dark:text-blue-300">YEAR</p>
+                <h2 class="mt-1 text-xl font-semibold text-slate-950 dark:text-white">{year}</h2>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-slate-400">{items.length} 条</span>
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+              </div>
+            </summary>
+
+            <div class="mt-5 grid gap-3">
+              {items.map((item) => (
+                <a href={withBase(item.href)} class="grid gap-2 rounded-2xl bg-white/60 p-4 transition hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 md:grid-cols-[160px_minmax(0,1fr)_120px] md:items-center">
+                  <p class="text-xs text-slate-400">{item.date.toISOString().slice(0, 10)}</p>
+                  <div>
+                    <h3 class="font-medium text-slate-950 dark:text-white">{item.title}</h3>
+                    <p class="mt-1 line-clamp-1 text-sm text-slate-500 dark:text-slate-300">{item.description}</p>
+                  </div>
+                  <p class="text-xs text-slate-400 md:text-right">{collectionLabel(item.collection)} · {item.status}</p>
+                </a>
+              ))}
+            </div>
+          </details>
+        ))}
+      </section>
+    </div>
+  </section>
+</BaseLayout>

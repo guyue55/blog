@@ -1,0 +1,22 @@
+<div
+  data-reading-progress
+  class="fixed left-0 top-0 z-[120] h-1 w-0 bg-gradient-to-r from-blue-500 via-purple-500 to-amber-400 transition-[width] duration-100"
+></div>
+
+<script>
+  const progress = document.querySelector('[data-reading-progress]');
+
+  function updateReadingProgress() {
+    if (!progress) return;
+
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = height > 0 ? Math.min(100, Math.max(0, (scrollTop / height) * 100)) : 0;
+
+    progress.style.width = `${percent}%`;
+  }
+
+  updateReadingProgress();
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('resize', updateReadingProgress);
+</script>

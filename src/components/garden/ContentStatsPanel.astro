@@ -1,0 +1,63 @@
+---
+import { collectionLabel } from '../../lib/content/taxonomy';
+import { statusConfig } from '../../config/status';
+
+const { stats } = Astro.props;
+const statusMap = statusConfig as Record<string, { label: string; description: string }>;
+---
+<section class="grid gap-4">
+  <div class="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
+    <div class="rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+      <p class="text-xs text-slate-400">全部内容</p>
+      <p class="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">{stats.total}</p>
+    </div>
+
+    <div class="rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+      <p class="mb-4 text-xs text-slate-400">栏目分布</p>
+      <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {stats.byCollection.map(([collection, count]) => (
+          <div class="rounded-2xl bg-white/60 px-4 py-3 dark:bg-white/5">
+            <p class="text-sm font-medium text-slate-900 dark:text-white">{collectionLabel(collection)}</p>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-300">{count} 条内容</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <details class="group rounded-[1.75rem] border border-black/5 bg-white/50 p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.18em] text-blue-700 dark:text-blue-300">STATS</p>
+        <h2 class="mt-1 text-lg font-semibold text-slate-950 dark:text-white">年份与状态分布</h2>
+      </div>
+      <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+    </summary>
+
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      <div>
+        <p class="mb-3 text-xs text-slate-400">年份分布</p>
+        <div class="grid gap-2">
+          {stats.byYear.map(([year, count]) => (
+            <div class="flex items-center justify-between rounded-2xl bg-white/60 px-4 py-3 dark:bg-white/5">
+              <span class="text-sm text-slate-700 dark:text-slate-200">{year}</span>
+              <span class="text-xs text-slate-500 dark:text-slate-300">{count} 条</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p class="mb-3 text-xs text-slate-400">状态分布</p>
+        <div class="grid gap-2">
+          {stats.byStatus.map(([status, count]) => (
+            <div class="flex items-center justify-between rounded-2xl bg-white/60 px-4 py-3 dark:bg-white/5">
+              <span class="text-sm text-slate-700 dark:text-slate-200">{statusMap[status]?.label ?? status}</span>
+              <span class="text-xs text-slate-500 dark:text-slate-300">{count} 条</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </details>
+</section>

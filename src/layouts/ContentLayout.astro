@@ -1,0 +1,128 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Badge from '../components/common/Badge.astro';
+import RelatedContent from '../components/content/RelatedContent.astro';
+import Backlinks from '../components/content/Backlinks.astro';
+import TableOfContents from '../components/content/TableOfContents.astro';
+import MobileTableOfContents from '../components/content/MobileTableOfContents.astro';
+import AdjacentContent from '../components/content/AdjacentContent.astro';
+import ReadingProgress from '../components/content/ReadingProgress.astro';
+import CodeCopyScript from '../components/content/CodeCopyScript.astro';
+import TocHighlighter from '../components/content/TocHighlighter.astro';
+import CoverImage from '../components/common/CoverImage.astro';
+import { formatDate } from '../lib/date/format';
+import { withBase } from '../lib/navigation/paths';
+import { resolveCover, resolveOgImage } from '../lib/images/assets';
+import { getCollectionLabel } from '../config/content';
+
+const {
+  title,
+  description,
+  date,
+  tags = [],
+  status,
+  collection,
+  cover,
+  image,
+  related = [],
+  backlinks = [],
+  toc = [],
+  previous = null,
+  next = null,
+} = Astro.props;
+
+const resolvedCover = resolveCover(cover, collection);
+const ogImage = resolveOgImage(image, cover, collection);
+const collectionDisplay = collection ? getCollectionLabel(collection) : '';
+const readingLabel = collectionDisplay || '文章';
+const tocCount = Array.isArray(toc) ? toc.length : 0;
+---
+<BaseLayout title={`${title}｜古月居`} description={description} image={ogImage} type="article">
+  <ReadingProgress />
+
+  <article class="article-shell mx-auto reader-container px-4 py-7 sm:px-5 md:px-8 md:py-12" data-pagefind-body>
+    <header class="article-hero om-paper-card mx-auto max-w-5xl overflow-hidden rounded-[1.5rem] border border-black/5 p-0 dark:border-white/10 md:rounded-[2rem]">
+      <div class="grid gap-0 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
+        <div class="relative z-[1] p-5 pb-6 md:p-8 md:pb-10">
+          <div class="mb-4 flex flex-wrap gap-2">
+            {collectionDisplay && <Badge tone="blue">{collectionDisplay}</Badge>}
+            {status && <Badge tone="green">{status}</Badge>}
+            {date && <Badge>{formatDate(date)}</Badge>}
+          </div>
+
+          <h1 class="om-ink-line max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-3xl md:text-5xl" data-pagefind-meta="title">{title}</h1>
+
+          {description && (
+            <p class="mt-5 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300 md:text-lg md:leading-9">
+              {description}
+            </p>
+          )}
+
+          {tags.length > 0 && (
+            <div class="mt-6 flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <a href={withBase(`/tags/${tag}`)} class="rounded-full border border-amber-200/60 bg-amber-50/70 px-3 py-1.5 text-xs text-amber-800 transition hover:bg-white dark:border-amber-300/15 dark:bg-amber-300/10 dark:text-amber-100 dark:hover:bg-white/15">#{tag}</a>
+              ))}
+            </div>
+          )}
+
+          <div class="mt-7 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-black/5 bg-white/62 px-4 py-3 text-sm text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+              <p class="text-xs text-slate-400">类型</p>
+              <p class="mt-1 font-semibold text-slate-950 dark:text-white">{readingLabel}</p>
+            </div>
+            <div class="rounded-2xl border border-black/5 bg-white/62 px-4 py-3 text-sm text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+              <p class="text-xs text-slate-400">目录</p>
+              <p class="mt-1 font-semibold text-slate-950 dark:text-white">{tocCount > 0 ? `${tocCount} 个小节` : '轻量阅读'}</p>
+            </div>
+            <div class="rounded-2xl border border-black/5 bg-white/62 px-4 py-3 text-sm text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+              <p class="text-xs text-slate-400">节奏</p>
+              <p class="mt-1 font-semibold text-slate-950 dark:text-white">慢读友好</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative min-h-56 overflow-hidden border-t border-black/5 bg-white/45 dark:border-white/10 dark:bg-white/5 lg:border-l lg:border-t-0">
+          <CoverImage src={resolvedCover} alt={title} collection={collection} className="h-56 w-full object-cover sm:h-64 lg:h-full" />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/28 via-transparent to-white/12 dark:from-slate-950/48"></div>
+          <div class="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/50 bg-white/72 p-4 text-sm leading-6 text-slate-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-slate-950/58 dark:text-slate-200">
+            一篇文章也应该有停顿、有图像、有呼吸感；先看清方向，再进入正文。
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="article-reading-brief mx-auto mt-6 grid max-w-5xl gap-4 rounded-[1.5rem] border border-black/5 bg-white/58 p-5 shadow-sm dark:border-white/10 dark:bg-white/5 md:grid-cols-[1fr_auto] md:items-center md:rounded-[2rem] md:p-6">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.22em] text-amber-700 dark:text-amber-200">READING NOTE</p>
+        <p class="mt-2 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300">
+          这篇内容被放进「{readingLabel}」中，可以先浏览导语和目录，再按小节慢慢读。正文保留更宽松的行距、代码块间距和移动端安全边距。
+        </p>
+      </div>
+      <a href={withBase('/archive')} class="inline-flex items-center justify-center rounded-full border border-black/5 bg-white/80 px-4 py-2.5 text-sm font-medium text-slate-900 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10">返回归档</a>
+    </section>
+
+    <div class="mx-auto mt-6 max-w-5xl">
+      <MobileTableOfContents items={toc} />
+    </div>
+
+    <div class="article-reading-grid mx-auto mt-10 grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,72ch)_230px] lg:items-start">
+      <div class="prose-guyue min-w-0 rounded-[1.5rem] border border-black/5 bg-white/50 px-0 py-0 shadow-sm dark:border-white/10 dark:bg-white/[0.03] md:rounded-[2rem] md:px-8 md:py-8">
+        <slot />
+      </div>
+
+      <div class="hidden lg:sticky lg:top-24 lg:block">
+        <TableOfContents items={toc} />
+      </div>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-4xl">
+      <AdjacentContent previous={previous} next={next} />
+      <RelatedContent items={related} />
+      <Backlinks items={backlinks} />
+    </div>
+  </article>
+
+  <CodeCopyScript />
+  <TocHighlighter />
+</BaseLayout>

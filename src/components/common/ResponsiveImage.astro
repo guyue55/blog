@@ -1,0 +1,26 @@
+---
+import { withBase } from '../../lib/navigation/paths';
+
+const {
+  src,
+  alt = '',
+  class: className = '',
+  loading = 'lazy',
+  decoding = 'async',
+  width,
+  height,
+  sizes,
+} = Astro.props;
+
+const resolvedSrc = withBase(src);
+---
+<img
+  src={resolvedSrc}
+  alt={alt}
+  class={className}
+  loading={loading}
+  decoding={decoding}
+  width={width}
+  height={height}
+  sizes={sizes}
+/>

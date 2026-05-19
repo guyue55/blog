@@ -1,0 +1,62 @@
+<script is:inline>
+  (() => {
+    const readState = (fold) => {
+      const defaultOpen = fold.dataset.defaultOpen === 'true';
+      const storageKey = fold.dataset.storageKey;
+
+      if (!storageKey) return defaultOpen;
+
+      try {
+        const stored = window.localStorage.getItem(storageKey);
+        if (stored === 'open') return true;
+        if (stored === 'closed') return false;
+      } catch {
+        return defaultOpen;
+      }
+
+      return defaultOpen;
+    };
+
+    const writeState = (fold, open) => {
+      const storageKey = fold.dataset.storageKey;
+      if (!storageKey) return;
+
+      try {
+        window.localStorage.setItem(storageKey, open ? 'open' : 'closed');
+      } catch {
+        // LocalStorage can fail in privacy contexts. Native <details> still works.
+      }
+    };
+
+    const syncFold = (fold, persist = false) => {
+      const open = fold.open === true;
+      const label = fold.querySelector('[data-home-fold-label]');
+      const trigger = fold.querySelector('[data-home-fold-trigger]');
+
+      fold.dataset.open = open ? 'true' : 'false';
+      trigger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? '收起' : '展开';
+      if (persist) writeState(fold, open);
+    };
+
+    const boot = () => {
+      const folds = Array.from(document.querySelectorAll('[data-home-fold]'));
+      if (!folds.length) return;
+
+      for (const fold of folds) {
+        if (fold.dataset.foldReady === 'true') {
+          syncFold(fold, false);
+          continue;
+        }
+
+        fold.dataset.foldReady = 'true';
+        fold.open = readState(fold);
+        syncFold(fold, false);
+        fold.addEventListener('toggle', () => syncFold(fold, true));
+      }
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else boot();
+  })();
+</script>

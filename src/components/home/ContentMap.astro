@@ -1,0 +1,40 @@
+---
+import SectionHeader from '../common/SectionHeader.astro';
+import { contentMap } from '../../config/home';
+import { withBase } from '../../lib/navigation/paths';
+
+const { showHeader = true, embedded = false } = Astro.props;
+const sectionClass = embedded ? 'relative' : 'relative mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-16';
+
+const coverByHref: Record<string, string> = {
+  '/docs': '/images/covers/featured-docker.svg',
+  '/projects': '/images/covers/project-blog.svg',
+  '/ai-lab': '/images/covers/featured-mcp.svg',
+  '/reviews': '/images/covers/featured-novel.svg',
+  '/life': '/images/covers/home-life-scene.svg',
+  '/ideas': '/images/covers/ideas.svg',
+  '/garden': '/images/covers/home-garden-links.svg',
+};
+---
+<section class={sectionClass}>
+  {showHeader && <SectionHeader eyebrow="CONTENT MAP" title="这里收藏着我的创造、思考与生活" desc="每个区域都不是孤立的栏目，而是这座数字花园里正在生长的一块土壤。" />}
+  <div class="content-map-grid grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {contentMap.map((item, index) => {
+      const Icon = item.icon;
+      return (
+        <a href={withBase(item.href)} class:list={['group om-hover-lift rounded-[1.75rem] border border-black/5 bg-white/65 p-5 shadow-sm transition motion-safe:hover:-translate-y-1 hover:bg-white hover:shadow-lg hover:shadow-slate-900/5 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10', index === 6 ? 'md:col-span-2 xl:col-span-1' : '']}>
+          {coverByHref[item.href] && <img src={withBase(coverByHref[item.href])} alt={item.title} class="mb-4 h-28 w-full rounded-2xl object-cover" loading="lazy" />}
+          <div class="mb-5 flex items-center justify-between">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-white dark:bg-white dark:text-slate-950">
+              <Icon className="h-5 w-5" />
+            </div>
+            <span class="text-xs text-slate-400">{item.tag}</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-950 dark:text-white">{item.title}</h3>
+          <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.desc}</p>
+          <div class="mt-5 flex items-center gap-2 text-sm font-medium text-slate-900 dark:text-white">进入区域 →</div>
+        </a>
+      );
+    })}
+  </div>
+</section>

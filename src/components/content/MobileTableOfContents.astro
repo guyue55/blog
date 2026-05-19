@@ -1,0 +1,28 @@
+---
+const { items = [] } = Astro.props;
+---
+{items.length > 0 && (
+  <details aria-label="文章目录" class="mb-6 rounded-[1.5rem] border border-black/5 bg-white/50 p-4 shadow-sm dark:border-white/10 dark:bg-white/5 lg:hidden">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.18em] text-blue-700 dark:text-blue-300">目录</p>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-300">展开后可快速跳转本文小节</p>
+      </div>
+      <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+    </summary>
+    <nav class="mt-4 grid gap-1 text-sm">
+      {items.map((item) => (
+        <a
+          href={`#${item.slug}`}
+          data-toc-link
+          class:list={[
+            'rounded-xl px-3 py-3 text-slate-600 transition hover:bg-white hover:text-slate-950 data-[active=true]:bg-white data-[active=true]:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white dark:data-[active=true]:bg-white/10 dark:data-[active=true]:text-white',
+            item.depth === 3 ? 'ml-4 text-xs' : '',
+          ]}
+        >
+          {item.text}
+        </a>
+      ))}
+    </nav>
+  </details>
+)}

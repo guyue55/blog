@@ -1,0 +1,13 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F8F5ED"/>
+  <circle cx="980" cy="120" r="220" fill="#E7DDFF"/>
+  <circle cx="180" cy="520" r="260" fill="#E8F3DE"/>
+  <circle cx="930" cy="480" r="180" fill="#DDEBFF"/>
+  <rect x="80" y="78" width="1040" height="474" rx="48" fill="#FFFDF8" fill-opacity="0.84" stroke="#E9E2D5" stroke-width="2"/>
+  <text x="130" y="185" font-family="Inter, Arial, sans-serif" font-size="36" fill="#4A6FA5" letter-spacing="8">GUYUE BLOG</text>
+  <text x="130" y="292" font-family="Inter, Arial, sans-serif" font-size="86" font-weight="700" fill="#252525">古月居</text>
+  <text x="130" y="374" font-family="Inter, Arial, sans-serif" font-size="36" fill="#2F3742">生活、代码、产品与奇思妙想</text>
+  <text x="130" y="452" font-family="Inter, Arial, sans-serif" font-size="26" fill="#6B7280">一个软件开发者在 AI 时代的个人数字花园</text>
+  <path d="M940 404C879 404 830 355 830 294C830 263 843 235 863 215C802 227 756 281 756 346C756 419 815 478 888 478C953 478 1007 432 1019 371C999 392 971 404 940 404Z" fill="#10141C"/>
+  <circle cx="986" cy="226" r="24" fill="#8B7CF6"/>
+</svg>

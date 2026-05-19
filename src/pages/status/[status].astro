@@ -1,0 +1,58 @@
+---
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { resolveCover } from '../../lib/images/assets';
+import { getAllContentEntries, getAllStatuses, collectionLabel } from '../../lib/content/taxonomy';
+import { statusConfig } from '../../config/status';
+
+export async function getStaticPaths() {
+  const statuses = await getAllStatuses();
+  return statuses.map(({ status }) => ({
+    params: { status },
+    props: { status },
+  }));
+}
+
+const { status } = Astro.props;
+const statusMap = statusConfig as Record<string, { label: string; description: string }>;
+const statusInfo = statusMap[status] ?? { label: status, description: '这个状态下的全部内容。' };
+
+const matched = (await getAllContentEntries()).filter((item) => item.status === status);
+
+const entries = matched.map((item) => ({
+  href: item.href,
+  title: item.title,
+  description: item.description,
+  date: item.date.toISOString(),
+  year: item.date.getFullYear(),
+  tags: item.tags,
+  status: item.status,
+  type: collectionLabel(item.collection),
+  cover: resolveCover(undefined, item.collection),
+}));
+---
+<BaseLayout title={`${statusInfo.label}｜古月居`} description={statusInfo.description}>
+  <PageHero eyebrow="STATUS" title={statusInfo.label} desc={statusInfo.description} tone="garden" />
+
+  <VisualStoryPanel
+    eyebrow="STATUS COLLECTION"
+    title="按内容阶段继续浏览"
+    desc="状态聚合页帮助你从内容成熟度进入：有些只是种子，有些正在生长，有些已经适合长期引用。"
+    image="/images/covers/ideas.svg"
+    href={'/status'}
+    cta="返回全部状态"
+    tone="garden"
+    cards={[
+      { title: '阶段感', desc: '先理解内容处在哪个阶段，再决定阅读方式。', image: '/images/covers/garden.svg', label: 'STAGE' },
+      { title: '继续筛选', desc: '可以继续按标签、年份或关键词缩小范围。', image: '/images/covers/docs.svg', label: 'FILTER' },
+    ]}
+  />
+
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title={`${statusInfo.label}内容`} />
+    </div>
+  </section>
+</BaseLayout>

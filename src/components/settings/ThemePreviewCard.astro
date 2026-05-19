@@ -1,0 +1,116 @@
+---
+interface TokenGroup {
+  bg: string;
+  surface: string;
+  surfaceMuted: string;
+  text: string;
+  textMuted: string;
+  accent: string;
+  accent2: string;
+  warm: string;
+  green: string;
+  paper: string;
+  paperLine: string;
+  moon: string;
+  tech: string;
+  jade: string;
+  gold: string;
+}
+
+interface ThemePreview {
+  id: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+  recommendedMotion: string;
+  tags: string[];
+  tokens: {
+    light: TokenGroup;
+    dark: TokenGroup;
+  };
+}
+
+interface Props {
+  theme: ThemePreview;
+}
+
+const { theme } = Astro.props;
+const light = theme.tokens.light;
+const dark = theme.tokens.dark;
+
+const swatches = [
+  ['背景', light.bg],
+  ['强调', light.accent],
+  ['辅助', light.accent2],
+  ['温润', light.warm],
+  ['自然', light.green],
+];
+---
+<button
+  type="button"
+  class="theme-choice group relative overflow-hidden rounded-2xl border border-black/5 bg-white/65 p-0 text-left shadow-sm transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+  data-visual-theme-choice={theme.id}
+  aria-label={`切换到${theme.label}`}
+  aria-pressed="false"
+>
+  <span class="pointer-events-none absolute right-3 top-3 z-10 hidden rounded-full bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white shadow-lg group-data-[active=true]:inline-flex" data-theme-active-badge>
+    当前
+  </span>
+
+  <div
+    class="relative min-h-36 overflow-hidden rounded-t-2xl border-b border-black/5 dark:border-white/10"
+    style={`background:
+      radial-gradient(circle at 18% 18%, ${light.moon}, transparent 7rem),
+      radial-gradient(circle at 84% 24%, ${light.tech}, transparent 8rem),
+      radial-gradient(circle at 24% 88%, ${light.jade}, transparent 7rem),
+      linear-gradient(135deg, ${light.bg}, ${light.surfaceMuted});`}
+  >
+    <div
+      class="absolute inset-4 rounded-[1.35rem] border shadow-sm backdrop-blur"
+      style={`border-color:${light.paperLine}; background: ${light.paper};`}
+    ></div>
+    <div class="absolute left-7 top-7 flex items-center gap-2">
+      <span class="h-3 w-3 rounded-full" style={`background:${light.accent}`}></span>
+      <span class="h-3 w-8 rounded-full" style={`background:${light.warm}`}></span>
+      <span class="h-3 w-5 rounded-full" style={`background:${light.green}`}></span>
+    </div>
+    <div class="absolute bottom-7 left-7 right-7 grid gap-2">
+      <span class="h-3 w-2/3 rounded-full" style={`background:${light.text}; opacity:.78`}></span>
+      <span class="h-2 w-full rounded-full" style={`background:${light.textMuted}; opacity:.36`}></span>
+      <span class="h-2 w-4/5 rounded-full" style={`background:${light.textMuted}; opacity:.28`}></span>
+    </div>
+    <div
+      class="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full text-xs font-semibold"
+      style={`background:${dark.surface}; color:${dark.text};`}
+    >
+      {theme.shortLabel}
+    </div>
+  </div>
+
+  <div class="relative z-[1] p-4">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="font-semibold text-slate-950 dark:text-white">{theme.label}</p>
+        <p class="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-300">{theme.description}</p>
+      </div>
+      <span class="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-500 dark:bg-white/10 dark:text-slate-300">
+        {theme.recommendedMotion}
+      </span>
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-2">
+      {swatches.map(([label, color]) => (
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-500 dark:bg-white/10 dark:text-slate-300">
+          <span class="h-2.5 w-2.5 rounded-full border border-black/5 dark:border-white/10" style={`background:${color}`}></span>
+          {label}
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-3 flex flex-wrap gap-2">
+      {theme.tags.map((tag) => (
+        <span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs text-amber-800 dark:bg-amber-300/10 dark:text-amber-100">{tag}</span>
+      ))}
+    </div>
+  </div>
+</button>

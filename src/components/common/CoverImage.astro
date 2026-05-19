@@ -1,0 +1,22 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import { resolveCover } from '../../lib/images/assets';
+import { imageConfig } from '../../config/images';
+
+const {
+  src,
+  alt = '',
+  collection,
+  class: className = 'h-48 w-full object-cover md:h-64',
+  loading = 'eager',
+} = Astro.props;
+
+const cover = resolveCover(src, collection);
+---
+<ResponsiveImage
+  src={cover}
+  alt={alt}
+  class={className}
+  loading={loading}
+  sizes={imageConfig.sizes.cover}
+/>

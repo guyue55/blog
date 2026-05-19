@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { sortByDate } from '../../lib/content/sort';
+import { toListingExplorerItem } from '../../lib/content/frontmatter';
+
+const rawEntries = sortByDate(await getCollection('reviews'));
+const entries = rawEntries.map((entry) => toListingExplorerItem('reviews', entry, '产品复盘'));
+---
+<BaseLayout title="产品复盘｜古月居" description="记录想法、设计、开发、上线和迭代背后的思考路径。">
+  <PageHero eyebrow="REVIEWS" title="产品复盘" desc="记录想法、设计、开发、上线和迭代背后的思考路径。" tone="project" />
+
+  <VisualStoryPanel
+    eyebrow="PRODUCT REFLECTION"
+    title="复盘不是总结，而是下一次更好的起点"
+    desc="每一次设计、开发、上线和失败都值得被记录。图文节奏能让复盘不只是密集文字，也更像一次回看现场。"
+    image="/images/covers/reviews.svg"
+    href={'/reviews/blog-as-creative-system'}
+    cta="阅读产品复盘"
+    tone="project"
+    reverse
+    cards={[
+      { title: '设计取舍', desc: '记录为什么这样做，以及当时没有选择什么。', image: '/images/covers/reviews.svg', href: '/reviews', label: 'DESIGN' },
+      { title: '迭代路径', desc: '把变化过程留下来，方便未来判断方向。', image: '/images/covers/projects.svg', href: '/projects', label: 'ITERATION' },
+      { title: '经验资产', desc: '复盘真正的价值，是让下一次少走一些弯路。', image: '/images/covers/garden.svg', href: '/garden', label: 'LESSON' },
+    ]}
+  />
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title="产品复盘浏览" />
+    </div>
+  </section>
+</BaseLayout>

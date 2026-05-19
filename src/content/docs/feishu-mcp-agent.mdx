@@ -1,0 +1,24 @@
+---
+title: 飞书 MCP 如何接入 Agent
+description: 围绕 MCP 服务、Agent 运行时和工具调用链路的一次实践记录。
+date: 2026-05-18
+tags: [MCP, Agent, Feishu, ADK]
+category: AI 工具链
+status: growing
+difficulty: intermediate
+aiAssistLevel: co-created
+cover: /images/covers/ai-lab.svg
+relatedProjects: [古月居]
+relatedArticles: [飞书 MCP × ADK Agent 实验]
+---
+
+## 背景
+
+飞书官方 MCP 服务可以作为 Agent 的工具层，让 Agent 调用飞书生态能力。
+
+## 关键问题
+
+- Agent 运行时是否支持 MCP Client
+- MCP Server 的认证方式
+- 工具描述如何暴露给模型
+- 调用结果如何返回给 Agent

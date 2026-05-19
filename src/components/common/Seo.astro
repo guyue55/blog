@@ -1,0 +1,38 @@
+---
+import { siteConfig } from '../../config/site';
+import { absoluteUrl, jsonLdWebsite, pageTitle } from '../../lib/seo/metadata';
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  image = siteConfig.ogImage,
+  type = 'website',
+  canonical,
+  noindex = false,
+} = Astro.props;
+
+const resolvedTitle = pageTitle(title);
+const url = canonical ?? absoluteUrl(Astro.url.pathname);
+const imageUrl = absoluteUrl(image ?? siteConfig.ogImage);
+---
+<title>{resolvedTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content={siteConfig.author.name} />
+<meta name="keywords" content={siteConfig.keywords.join(',')} />
+<link rel="canonical" href={url} />
+{noindex && <meta name="robots" content="noindex,nofollow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={resolvedTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:image" content={imageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={resolvedTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLdWebsite())} />

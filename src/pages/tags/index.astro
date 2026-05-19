@@ -1,0 +1,47 @@
+---
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTags } from '../../lib/content/taxonomy';
+import { withBase } from '../../lib/navigation/paths';
+
+const tags = await getAllTags();
+const maxCount = Math.max(...tags.map((item) => item.count), 1);
+---
+<BaseLayout title="全部标签｜古月居" description="浏览古月居的全部内容标签。">
+  <PageHero eyebrow="TAGS" title="全部标签" desc="标签是这座数字花园的主题索引，帮助内容彼此连接。" tone="garden" />
+
+  <VisualStoryPanel
+    eyebrow="TOPIC INDEX"
+    title="从一个词进入一片内容"
+    desc="标签页适合在不确定要读哪一篇时使用。先从一个熟悉的词进入，再顺着文章、项目和灵感继续探索。"
+    image="/images/covers/garden.svg"
+    href={'/archive'}
+    cta="查看全部归档"
+    tone="garden"
+    cards={[
+      { title: '技术主题', desc: '从工具、框架、排障经验进入。', image: '/images/covers/docs.svg', href: '/docs', label: 'DOCS' },
+      { title: 'AI 主题', desc: '从 Agent、MCP、CLI 与工作流进入。', image: '/images/covers/ai-lab.svg', href: '/ai-lab', label: 'AI' },
+      { title: '生活主题', desc: '让技术博客保留真实的生活质感。', image: '/images/covers/life.svg', href: '/life', label: 'LIFE' },
+    ]}
+  />
+
+  <section class="mx-auto editorial-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+
+    <div class="rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+      <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {tags.map(({ tag, count }) => (
+          <a href={withBase(`/tags/${tag}`)} class="group flex items-center justify-between gap-4 rounded-2xl bg-white/60 px-4 py-4 text-sm transition hover:bg-white dark:bg-white/5 dark:hover:bg-white/10">
+            <span class="min-w-0 truncate text-slate-700 group-hover:text-slate-950 dark:text-slate-200 dark:group-hover:text-white">#{tag}</span>
+            <span class="flex items-center gap-2 text-xs text-slate-400">
+              <span class="hidden h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10 sm:block">
+                <span class="block h-full rounded-full bg-slate-900 dark:bg-white" style={`width: ${(count / maxCount) * 100}%`}></span>
+              </span>
+              {count}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

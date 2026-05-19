@@ -1,0 +1,37 @@
+---
+tags: [Docker, Mac, 排障]
+category: 工程排障
+difficulty: intermediate
+status: evergreen
+title: Mac Docker 空间清理与磁盘镜像回收
+description: 记录 Docker Desktop 删除镜像后磁盘空间没有立即释放时的排查路径。
+date: 2026-05-18
+cover: /images/covers/docs.svg
+relatedProjects:
+  - 古月居
+---
+
+## 背景
+
+在 Mac 上删除 Docker 镜像和容器后，系统磁盘空间不一定会马上释放。很多时候，真正占用空间的是 Docker Desktop 的磁盘镜像、卷、Build Cache 或容器层缓存。
+
+## 排查顺序
+
+先看 Docker 内部占用：
+
+```bash
+docker system df
+```
+
+再清理未使用资源：
+
+```bash
+docker system prune -a
+docker builder prune
+```
+
+如果空间仍未释放，继续检查 Docker Desktop 的磁盘镜像和内置回收能力。
+
+## 经验
+
+不要一上来就删除整个 Docker 数据目录。先确认镜像、容器、卷、构建缓存分别占多少，再决定是否重置。

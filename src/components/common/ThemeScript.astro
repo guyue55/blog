@@ -1,0 +1,106 @@
+---
+import { themeConfig } from '../../config/theme';
+
+const visualThemeIds = themeConfig.visualThemes.map((theme) => theme.id);
+const motionIds = themeConfig.motionLevels.map((level) => level.id);
+---
+<script
+  is:inline
+  define:vars={{
+    modeStorageKey: themeConfig.storageKey,
+    visualStorageKey: themeConfig.visualStorageKey,
+    motionStorageKey: themeConfig.motionStorageKey,
+    defaultMode: themeConfig.defaults.mode,
+    defaultVisual: themeConfig.defaults.visual,
+    defaultMotion: themeConfig.defaults.motion,
+    visualThemeIds,
+    motionIds,
+  }}
+>
+  (() => {
+    const root = document.documentElement;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function safeGet(key, fallback) {
+      try {
+        return localStorage.getItem(key) || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Ignore storage errors in privacy contexts.
+      }
+    }
+
+    function resolveMode(mode) {
+      return mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+    }
+
+    function normalizeVisual(theme) {
+      return visualThemeIds.includes(theme) ? theme : defaultVisual;
+    }
+
+    function normalizeMotion(level) {
+      return motionIds.includes(level) ? level : defaultMotion;
+    }
+
+    function applyThemeSettings(settings) {
+      const mode = settings.mode || safeGet(modeStorageKey, defaultMode);
+      const visual = normalizeVisual(settings.visual || safeGet(visualStorageKey, defaultVisual));
+      const motion = normalizeMotion(settings.motion || safeGet(motionStorageKey, defaultMotion));
+      const resolved = resolveMode(mode);
+
+      root.classList.toggle('dark', resolved === 'dark');
+      root.dataset.theme = visual;
+      root.dataset.themeMode = mode;
+      root.dataset.resolvedThemeMode = resolved;
+      root.dataset.motion = motion;
+
+      window.dispatchEvent(new CustomEvent('guyue-theme-change', {
+        detail: { mode, resolved, visual, motion },
+      }));
+    }
+
+    const initial = {
+      mode: safeGet(modeStorageKey, defaultMode),
+      visual: safeGet(visualStorageKey, defaultVisual),
+      motion: safeGet(motionStorageKey, defaultMotion),
+    };
+
+    applyThemeSettings(initial);
+
+    window.__setGuyueTheme = (mode) => {
+      safeSet(modeStorageKey, mode);
+      applyThemeSettings({ mode });
+    };
+
+    window.__setGuyueVisualTheme = (visual) => {
+      const normalized = normalizeVisual(visual);
+      safeSet(visualStorageKey, normalized);
+      applyThemeSettings({ visual: normalized });
+    };
+
+    window.__setGuyueMotion = (motion) => {
+      const normalized = normalizeMotion(motion);
+      safeSet(motionStorageKey, normalized);
+      applyThemeSettings({ motion: normalized });
+    };
+
+    window.__setGuyueThemeSettings = (settings = {}) => {
+      if (settings.mode) safeSet(modeStorageKey, settings.mode);
+      if (settings.visual) safeSet(visualStorageKey, normalizeVisual(settings.visual));
+      if (settings.motion) safeSet(motionStorageKey, normalizeMotion(settings.motion));
+      applyThemeSettings(settings);
+    };
+
+    media.addEventListener('change', () => {
+      const mode = safeGet(modeStorageKey, defaultMode);
+      if (mode === 'system') applyThemeSettings({ mode });
+    });
+  })();
+</script>

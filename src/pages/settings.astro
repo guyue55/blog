@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/common/SectionHeader.astro';
+import PageHero from '../components/common/PageHero.astro';
+import ThemePreviewCard from '../components/settings/ThemePreviewCard.astro';
+import { settingsGuide } from '../config/settings';
+import { themeConfig } from '../config/theme';
+import { siteConfig } from '../config/site';
+import { socialLinks } from '../config/social';
+
+const themePayload = {
+  storageKey: themeConfig.storageKey,
+  visualStorageKey: themeConfig.visualStorageKey,
+  motionStorageKey: themeConfig.motionStorageKey,
+  defaults: themeConfig.defaults,
+  modes: themeConfig.modes,
+  visualThemes: themeConfig.visualThemes,
+  motionLevels: themeConfig.motionLevels,
+};
+---
+<BaseLayout title="站点设置｜古月居" description="古月居的配置地图、主题系统和维护说明。">
+  <PageHero
+    eyebrow="SETTINGS"
+    title="站点设置"
+    desc="这里是配置地图和主题控制台：你可以切换明暗模式、视觉主题和动效强度，也能快速找到站点配置入口。"
+    tone="project"
+  />
+  <section class="mx-auto editorial-container px-4 pt-6 sm:px-5 md:px-8">
+    <div class="grid gap-3 rounded-[1.5rem] border border-black/5 bg-white/55 p-4 text-sm shadow-sm dark:border-white/10 dark:bg-white/5 md:grid-cols-3" data-settings-quick-guide aria-label="主题设置步骤">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.18em] text-amber-700 dark:text-amber-200">STEP 01</p>
+        <p class="mt-2 font-semibold text-slate-950 dark:text-white">先选明暗</p>
+        <p class="mt-1 leading-6 text-slate-500 dark:text-slate-300">决定白天 / 夜间阅读基调。</p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold tracking-[0.18em] text-amber-700 dark:text-amber-200">STEP 02</p>
+        <p class="mt-2 font-semibold text-slate-950 dark:text-white">再选主题</p>
+        <p class="mt-1 leading-6 text-slate-500 dark:text-slate-300">切换不同视觉气质和色彩。</p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold tracking-[0.18em] text-amber-700 dark:text-amber-200">STEP 03</p>
+        <p class="mt-2 font-semibold text-slate-950 dark:text-white">最后调动效</p>
+        <p class="mt-1 leading-6 text-slate-500 dark:text-slate-300">移动端建议保持 calm 或 standard。</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="mx-auto editorial-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="grid gap-6">
+      <section class="grid gap-5 md:grid-cols-3">
+        <div class="om-paper-card rounded-[1.5rem] p-6 md:rounded-[1.75rem]">
+          <div class="relative z-[1]">
+            <p class="text-xs text-slate-400">站点名称</p>
+            <h2 class="mt-2 text-2xl font-semibold text-slate-950 dark:text-white">{siteConfig.name}</h2>
+            <p class="mt-3 text-sm leading-7 text-slate-500 dark:text-slate-300">{siteConfig.description}</p>
+          </div>
+        </div>
+
+        <div class="om-paper-card rounded-[1.5rem] p-6 md:rounded-[1.75rem]">
+          <div class="relative z-[1]">
+            <p class="text-xs text-slate-400">当前默认主题</p>
+            <h2 class="mt-2 text-2xl font-semibold text-slate-950 dark:text-white">{themeConfig.visualThemes[0].label}</h2>
+            <p class="mt-3 text-sm leading-7 text-slate-500 dark:text-slate-300">{themeConfig.visualThemes[0].description}</p>
+          </div>
+        </div>
+
+        <details class="group om-paper-card rounded-[1.5rem] p-6 md:rounded-[1.75rem]" open>
+          <summary class="relative z-[1] flex cursor-pointer list-none items-start justify-between gap-4">
+            <div>
+              <p class="text-xs text-slate-400">社交入口</p>
+              <h2 class="mt-2 text-2xl font-semibold text-slate-950 dark:text-white">连接方式</h2>
+            </div>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+          </summary>
+          <div class="relative z-[1] mt-4 grid gap-2">
+            {socialLinks.map((item) => (
+              <div class="flex items-center justify-between rounded-2xl bg-slate-100 px-4 py-3 dark:bg-white/10">
+                <span class="text-sm text-slate-900 dark:text-white">{item.label}</span>
+                <span class="text-xs text-slate-400">{item.enabled ? '启用' : '未启用'}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+      </section>
+
+      <section class="om-paper-card rounded-[1.5rem] p-6 md:rounded-[2rem] md:p-8" data-theme-settings>
+        <div class="relative z-[1]">
+          <SectionHeader
+            eyebrow="THEMES"
+            title="主题控制台"
+            desc="主题系统由明暗模式、视觉主题和动效强度三部分组成。你的选择会记录在浏览器里，下次进入仍然保持。"
+          />
+
+          <div class="mb-6 grid gap-3 rounded-[1.25rem] border border-black/5 bg-white/56 p-4 text-sm shadow-sm dark:border-white/10 dark:bg-white/5 md:grid-cols-3" data-theme-current-summary aria-live="polite">
+            <div>
+              <p class="text-xs text-slate-400">当前明暗</p>
+              <p class="mt-1 font-semibold text-slate-950 dark:text-white" data-current-mode>读取中</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">当前主题</p>
+              <p class="mt-1 font-semibold text-slate-950 dark:text-white" data-current-visual>读取中</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">当前动效</p>
+              <p class="mt-1 font-semibold text-slate-950 dark:text-white" data-current-motion>读取中</p>
+            </div>
+          </div>
+
+          <p class="sr-only" data-theme-live-status aria-live="polite">主题设置已准备就绪。</p>
+
+          <div class="grid gap-6">
+            <div>
+              <h3 class="text-sm font-semibold tracking-[0.16em] text-slate-500 dark:text-slate-300">明暗模式</h3>
+              <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                {themeConfig.modes.map((mode) => (
+                  <button
+                    type="button"
+                    class="theme-choice rounded-2xl border border-black/5 bg-white/65 p-4 text-left text-sm shadow-sm transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+                    data-theme-mode-choice={mode}
+                    aria-pressed="false"
+                  >
+                    <span class="font-semibold text-slate-950 dark:text-white">{mode === 'system' ? '跟随系统' : mode === 'dark' ? '深色' : '浅色'}</span>
+                    <span class="mt-2 block text-xs leading-5 text-slate-500 dark:text-slate-300">
+                      {mode === 'system' ? '自动跟随系统外观。' : mode === 'dark' ? '适合夜间阅读和沉浸浏览。' : '适合白天阅读和轻量浏览。'}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold tracking-[0.16em] text-slate-500 dark:text-slate-300">视觉主题</h3>
+              <div class="mt-3 grid gap-3 md:grid-cols-2">
+                {themeConfig.visualThemes.map((theme) => (
+                  <ThemePreviewCard theme={theme} />
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold tracking-[0.16em] text-slate-500 dark:text-slate-300">动效强度</h3>
+              <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                {themeConfig.motionLevels.map((level) => (
+                  <button
+                    type="button"
+                    class="theme-choice rounded-2xl border border-black/5 bg-white/65 p-4 text-left text-sm shadow-sm transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+                    data-motion-choice={level.id}
+                    aria-pressed="false"
+                  >
+                    <span class="font-semibold text-slate-950 dark:text-white">{level.label}</span>
+                    <span class="mt-2 block text-xs leading-5 text-slate-500 dark:text-slate-300">{level.description}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <details class="group om-paper-card rounded-[1.5rem] p-6 md:rounded-[2rem]" open>
+        <summary class="relative z-[1] flex cursor-pointer list-none items-start justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-950 dark:text-white">配置地图</h2>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-300">后续修改站点时，优先从这些配置文件开始，而不是直接改组件。</p>
+          </div>
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+        </summary>
+
+        <div class="relative z-[1] mt-6 grid gap-4 md:grid-cols-2">
+          {settingsGuide.map((item) => (
+            <div class="rounded-2xl bg-slate-100 p-5 dark:bg-white/10">
+              <p class="text-sm font-semibold text-slate-950 dark:text-white">{item.area}</p>
+              <p class="mt-2 font-mono text-xs text-blue-700 dark:text-blue-300">{item.file}</p>
+              <p class="mt-3 text-sm leading-7 text-slate-500 dark:text-slate-300">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <script define:vars={{ themePayload }}>
+    const settings = document.querySelector('[data-theme-settings]');
+    const payload = themePayload;
+    const liveStatus = document.querySelector('[data-theme-live-status]');
+    const currentMode = document.querySelector('[data-current-mode]');
+    const currentVisual = document.querySelector('[data-current-visual]');
+    const currentMotion = document.querySelector('[data-current-motion]');
+
+    const modeLabels = {
+      system: '跟随系统',
+      light: '浅色',
+      dark: '深色',
+    };
+
+    const visualLabels = Object.fromEntries(payload.visualThemes.map((theme) => [theme.id, theme.label]));
+    const motionLabels = Object.fromEntries(payload.motionLevels.map((level) => [level.id, level.label]));
+
+    function safeGet(key, fallback) {
+      try {
+        return localStorage.getItem(key) || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function markActive(selector, activeValue) {
+      document.querySelectorAll(selector).forEach((button) => {
+        const value =
+          button.dataset.themeModeChoice ||
+          button.dataset.visualThemeChoice ||
+          button.dataset.motionChoice;
+
+        const active = value === activeValue;
+        button.dataset.active = active ? 'true' : 'false';
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        button.classList.toggle('ring-2', active);
+        button.classList.toggle('ring-blue-500/40', active);
+        button.classList.toggle('border-blue-400/40', active);
+        button.classList.toggle('bg-white', active);
+        button.classList.toggle('shadow-md', active);
+        button.classList.toggle('dark:bg-white/10', active);
+      });
+    }
+
+    function announce(message) {
+      if (!liveStatus) return;
+      liveStatus.textContent = message;
+    }
+
+    function refresh() {
+      const mode = safeGet(payload.storageKey, payload.defaults.mode);
+      const visual = safeGet(payload.visualStorageKey, payload.defaults.visual);
+      const motion = safeGet(payload.motionStorageKey, payload.defaults.motion);
+
+      markActive('[data-theme-mode-choice]', mode);
+      markActive('[data-visual-theme-choice]', visual);
+      markActive('[data-motion-choice]', motion);
+
+      if (currentMode) currentMode.textContent = modeLabels[mode] || mode;
+      if (currentVisual) currentVisual.textContent = visualLabels[visual] || visual;
+      if (currentMotion) currentMotion.textContent = motionLabels[motion] || motion;
+    }
+
+    settings?.addEventListener('click', (event) => {
+      const target = event.target.closest('button');
+      if (!target) return;
+
+      if (target.dataset.themeModeChoice) {
+        window.__setGuyueTheme?.(target.dataset.themeModeChoice);
+        announce(`明暗模式已切换为 ${modeLabels[target.dataset.themeModeChoice] || target.dataset.themeModeChoice}`);
+      }
+
+      if (target.dataset.visualThemeChoice) {
+        window.__setGuyueVisualTheme?.(target.dataset.visualThemeChoice);
+        announce(`视觉主题已切换为 ${visualLabels[target.dataset.visualThemeChoice] || target.dataset.visualThemeChoice}`);
+      }
+
+      if (target.dataset.motionChoice) {
+        window.__setGuyueMotion?.(target.dataset.motionChoice);
+        announce(`动效强度已切换为 ${motionLabels[target.dataset.motionChoice] || target.dataset.motionChoice}`);
+      }
+
+      refresh();
+    });
+
+    settings?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const target = event.target.closest('button');
+      if (!target) return;
+      event.preventDefault();
+      target.click();
+    });
+
+    window.addEventListener('guyue-theme-change', refresh);
+    refresh();
+  </script>
+</BaseLayout>

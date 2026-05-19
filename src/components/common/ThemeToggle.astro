@@ -1,0 +1,69 @@
+---
+import { themeConfig } from '../../config/theme';
+---
+<button
+  type="button"
+  data-theme-toggle
+  class="inline-flex h-11 items-center gap-2 rounded-full border border-black/5 bg-white/80 px-3 text-sm sm:px-4 text-slate-700 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
+  aria-label="切换明暗模式"
+>
+  <span data-theme-icon>◐</span>
+  <span class="hidden sm:inline" data-theme-label>主题</span>
+</button>
+
+<script
+  define:vars={{
+    storageKey: themeConfig.storageKey,
+    visualStorageKey: themeConfig.visualStorageKey,
+    defaultMode: themeConfig.defaults.mode,
+    defaultVisual: themeConfig.defaults.visual,
+    visualThemes: themeConfig.visualThemes.map((theme) => ({ id: theme.id, shortLabel: theme.shortLabel })),
+  }}
+>
+  const button = document.querySelector('[data-theme-toggle]');
+  const icon = document.querySelector('[data-theme-icon]');
+  const label = document.querySelector('[data-theme-label]');
+  const modes = ['light', 'dark', 'system'];
+
+  function currentMode() {
+    try {
+      return localStorage.getItem(storageKey) || defaultMode;
+    } catch {
+      return defaultMode;
+    }
+  }
+
+  function currentVisual() {
+    try {
+      return localStorage.getItem(visualStorageKey) || defaultVisual;
+    } catch {
+      return defaultVisual;
+    }
+  }
+
+  function visualShortLabel() {
+    return visualThemes.find((theme) => theme.id === currentVisual())?.shortLabel || '主题';
+  }
+
+  function updateLabel(mode = currentMode()) {
+    const resolved = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+
+    if (icon) icon.textContent = mode === 'system' ? '◐' : resolved === 'dark' ? '☾' : '☀';
+    if (label) {
+      const modeLabel = mode === 'system' ? '系统' : resolved === 'dark' ? '深色' : '浅色';
+      label.textContent = `${modeLabel} · ${visualShortLabel()}`;
+    }
+  }
+
+  updateLabel();
+
+  button?.addEventListener('click', () => {
+    const mode = currentMode();
+    const next = modes[(modes.indexOf(mode) + 1) % modes.length];
+    window.__setGuyueTheme?.(next);
+  });
+
+  window.addEventListener('guyue-theme-change', (event) => {
+    updateLabel(event.detail?.mode);
+  });
+</script>

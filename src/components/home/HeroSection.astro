@@ -1,0 +1,50 @@
+---
+import Badge from '../common/Badge.astro';
+import { withBase } from '../../lib/navigation/paths';
+---
+<section class="relative mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 lg:py-12 xl:py-14">
+  <div class="home-hero-shell om-paper-card relative overflow-hidden rounded-[1.75rem] border border-black/5 p-5 shadow-xl shadow-slate-900/5 dark:border-white/10 md:rounded-[2.25rem] md:p-8 xl:p-10">
+    <div class="om-tech-lines"></div>
+    <div class="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-amber-200/24 blur-3xl dark:bg-amber-300/10"></div>
+    <div class="pointer-events-none absolute right-8 top-10 h-52 w-52 rounded-full bg-blue-300/18 blur-3xl dark:bg-blue-400/10"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/2 h-40 w-56 -translate-x-1/2 rounded-full bg-emerald-200/16 blur-3xl dark:bg-emerald-400/10"></div>
+
+    <div class="home-hero-grid relative z-[1]">
+      <div class="home-hero-copy">
+        <div class="mb-5 flex flex-wrap gap-2">
+          <Badge tone="warm">月下数字花园</Badge>
+          <Badge tone="blue">AI Native Developer</Badge>
+          <Badge tone="green">生活 · 产品 · 代码</Badge>
+        </div>
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-200/70 bg-amber-50/60 px-3 py-1 text-xs font-medium tracking-[0.18em] text-amber-800 shadow-sm backdrop-blur dark:border-amber-300/15 dark:bg-amber-300/10 dark:text-amber-100">
+          <span>✦</span>
+          EASTERN MODERN WORKSPACE
+        </p>
+        <h1 class="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 dark:text-stone-50 sm:text-5xl md:text-6xl 2xl:text-6xl">
+          热爱生活的
+          <span class="block bg-gradient-to-r from-slate-950 via-emerald-800 to-blue-800 bg-clip-text text-transparent dark:from-stone-50 dark:via-emerald-200 dark:to-blue-200">软件开发者</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300 md:text-lg">
+          我写代码，也写文档；做项目，也做产品；研究 AI，也认真生活。这里像一间月光下的书房，把技术经验、产品复盘、AI 实验、生活切片和未成熟的灵感慢慢养成作品。
+        </p>
+
+        <button type="button" data-search-trigger class="om-paper-card om-hover-lift mt-6 block w-full max-w-2xl rounded-[1.5rem] p-3 text-left transition motion-safe:hover:-translate-y-0.5">
+          <div class="relative z-[1] flex items-center gap-3 rounded-[1.35rem] bg-white/64 px-4 py-3 dark:bg-white/5">
+            <span class="text-amber-700 dark:text-amber-200">⌕</span>
+            <span class="flex-1 text-sm text-slate-500 dark:text-slate-300">搜索技术文档、项目、AI 实验、生活随笔或灵感碎片...</span>
+            <span class="hidden rounded-lg border border-black/5 bg-white/70 px-2 py-1 text-xs text-slate-400 dark:border-white/10 dark:bg-white/5 sm:inline">⌘ K</span>
+          </div>
+        </button>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={withBase('/garden')} class="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white shadow-xl shadow-slate-950/15 transition motion-safe:hover:-translate-y-0.5 dark:bg-stone-50 dark:text-slate-950">进入数字花园 →</a>
+          <a href={withBase('/projects')} class="inline-flex items-center gap-2 rounded-full border border-amber-200/70 bg-white/70 px-5 py-3 text-sm font-medium text-slate-900 shadow-sm backdrop-blur transition motion-safe:hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/5 dark:text-white">查看项目作品</a>
+        </div>
+      </div>
+
+      <div class="home-hero-media om-scroll-reveal [animation-delay:120ms]">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

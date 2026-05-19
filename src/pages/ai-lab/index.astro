@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { sortByDate } from '../../lib/content/sort';
+import { toListingExplorerItem } from '../../lib/content/frontmatter';
+
+const rawEntries = sortByDate(await getCollection('ai-lab'));
+const entries = rawEntries.map((entry) => toListingExplorerItem('ai-lab', entry, 'AI 实验室'));
+---
+<BaseLayout title="AI 实验室｜古月居" description="记录 Agent、MCP、CLI、Prompt、Workflow 与 AI 产品实验。">
+  <PageHero eyebrow="AI LAB" title="AI 实验室" desc="记录 Agent、MCP、CLI、Prompt、Workflow 与 AI 产品实验。" tone="tech" />
+
+  <VisualStoryPanel
+    eyebrow="AI WORKBENCH"
+    title="把 AI 实验从灵感变成工作流"
+    desc="这里记录 Agent、MCP、CLI、提示词和自动化实践。实验不是炫技，而是把可复用能力慢慢沉淀出来。"
+    image="/images/covers/ai-lab.svg"
+    href={'/ai-lab/feishu-mcp-adk'}
+    cta="查看实验记录"
+    tone="tech"
+    cards={[
+      { title: 'Agent 工具链', desc: '关注 MCP、ADK、CLI 与真实工具调用链路。', image: '/images/covers/ai-lab.svg', href: '/ai-lab', label: 'AGENT' },
+      { title: '创作自动化', desc: '把 AI 嵌入写作、开发、设计和整理流程。', image: '/images/covers/ideas.svg', href: '/ideas', label: 'WORKFLOW' },
+      { title: '产品化判断', desc: '实验最终要回答：它能否成为稳定能力？', image: '/images/covers/projects.svg', href: '/projects', label: 'PRODUCT' },
+    ]}
+  />
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title="AI 实验浏览" />
+    </div>
+  </section>
+</BaseLayout>

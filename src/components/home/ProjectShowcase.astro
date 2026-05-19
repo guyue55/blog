@@ -1,0 +1,33 @@
+---
+import SectionHeader from '../common/SectionHeader.astro';
+import Badge from '../common/Badge.astro';
+import { withBase } from '../../lib/navigation/paths';
+import { projectConfig } from '../../config/project';
+
+const { showHeader = true, embedded = false } = Astro.props;
+const sectionClass = embedded ? 'relative' : 'relative mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-16';
+
+const projects = [
+  { name: '古月居', tagline: 'AI 时代的个人创作操作系统', stack: ['Astro', 'MDX', 'Tailwind', 'TypeScript'], status: '构建中', type: 'Website', href: projectConfig.href, image: '/images/covers/project-blog.svg' },
+  { name: '月帧阁', tagline: '大模型 API 驱动的 AI 创作平台', stack: ['AI', 'Video', 'Script', 'Product'], status: '品牌构想', type: 'AI Product', href: '/projects/moonframe-loft', image: '/images/covers/project-moonframe.svg' },
+  { name: '小说 AI 重构器', tagline: '纯静态前端的小说精炼与重构工具', stack: ['HTML', 'LLM API', 'LocalStorage'], status: '原型中', type: 'Static App', href: '/projects/novel-ai-refactor', image: '/images/covers/project-novel-refactor.svg' },
+];
+---
+<section class={sectionClass}>
+  {showHeader && <SectionHeader eyebrow="PROJECTS" title="我做过和正在做的东西" desc="有些是完整产品，有些是实验原型，有些只是刚开始发光的想法。" />}
+  <div class="grid gap-5 md:grid-cols-3 2xl:gap-6">
+    {projects.map((project, index) => (
+      <a href={withBase(project.href)} class="overflow-hidden om-hover-lift rounded-[1.5rem] md:rounded-[2rem] border border-black/5 bg-white/70 shadow-sm transition motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/5 dark:border-white/10 dark:bg-white/5">
+        <div class="relative overflow-hidden border-b border-black/5 dark:border-white/10">
+          <img src={withBase(project.image)} alt={project.name} class="h-36 w-full object-cover md:h-48 2xl:h-56" loading="lazy" />
+          <div class="absolute inset-x-0 top-0 flex items-start justify-between p-5"><Badge tone={index === 0 ? 'blue' : index === 1 ? 'warm' : 'green'}>{project.status}</Badge><span class="rounded-full border border-white/70 bg-white/80 px-2 py-1 text-xs text-slate-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200">{project.type}</span></div>
+        </div>
+        <div class="p-5">
+          <h3 class="text-xl font-semibold text-slate-950 dark:text-white">{project.name}</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{project.tagline}</p>
+          <div class="mt-5 flex flex-wrap gap-2">{project.stack.map((tag) => <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600 dark:bg-white/10 dark:text-slate-300">{tag}</span>)}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+interface Props {
+  foldKey: string;
+  eyebrow: string;
+  title: string;
+  desc?: string;
+  defaultOpen?: boolean;
+  storagePrefix?: string;
+}
+
+const {
+  foldKey,
+  eyebrow,
+  title,
+  desc,
+  defaultOpen = false,
+  storagePrefix = 'guyue:home-fold:v1:',
+} = Astro.props;
+
+const contentId = `home-fold-${foldKey}`;
+---
+
+<details
+  class="home-fold home-fold__shell"
+  data-home-fold
+  data-fold-key={foldKey}
+  data-storage-key={`${storagePrefix}${foldKey}`}
+  data-default-open={defaultOpen ? 'true' : 'false'}
+  data-open={defaultOpen ? 'true' : 'false'}
+  open={defaultOpen}
+>
+  <summary
+    class="home-fold__trigger"
+    data-home-fold-trigger
+    aria-controls={contentId}
+    aria-expanded={defaultOpen ? 'true' : 'false'}
+  >
+    <span class="home-fold__text">
+      <span class="home-fold__eyebrow">{eyebrow}</span>
+      <span class="home-fold__title">{title}</span>
+      {desc && <span class="home-fold__desc">{desc}</span>}
+    </span>
+    <span class="home-fold__action" aria-hidden="true">
+      <span data-home-fold-label>{defaultOpen ? '收起' : '展开'}</span>
+      <span class="home-fold__chevron">⌄</span>
+    </span>
+  </summary>
+
+  <div id={contentId} class="home-fold__content" data-home-fold-content>
+    <slot />
+  </div>
+</details>

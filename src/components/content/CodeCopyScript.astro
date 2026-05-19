@@ -1,0 +1,39 @@
+<script>
+  function enhanceCodeBlocks() {
+    document.querySelectorAll('pre').forEach((pre) => {
+      if (pre.dataset.copyEnhanced === 'true') return;
+
+      const code = pre.querySelector('code');
+      if (!code) return;
+
+      pre.dataset.copyEnhanced = 'true';
+      pre.style.position = 'relative';
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = '复制';
+      button.className =
+        'absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs text-slate-600 shadow-sm transition hover:bg-white dark:bg-slate-900/90 dark:text-slate-200';
+
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent || '');
+          button.textContent = '已复制';
+          setTimeout(() => {
+            button.textContent = '复制';
+          }, 1500);
+        } catch {
+          button.textContent = '复制失败';
+          setTimeout(() => {
+            button.textContent = '复制';
+          }, 1500);
+        }
+      });
+
+      pre.appendChild(button);
+    });
+  }
+
+  enhanceCodeBlocks();
+  document.addEventListener('astro:page-load', enhanceCodeBlocks);
+</script>

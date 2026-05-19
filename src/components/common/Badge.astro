@@ -1,0 +1,14 @@
+---
+const { tone = 'default' } = Astro.props;
+
+const tones = {
+  default: 'border-slate-200/80 bg-white/70 text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300',
+  blue: 'border-blue-200/80 bg-blue-50/80 text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-200',
+  purple: 'border-violet-200/80 bg-violet-50/80 text-violet-700 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-200',
+  warm: 'border-amber-200/80 bg-amber-50/80 text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200',
+  green: 'border-emerald-200/80 bg-emerald-50/80 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200',
+};
+---
+<span class:list={['inline-flex items-center rounded-full border px-2.5 py-1 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-sm', tones[tone] ?? tones.default]}>
+  <slot />
+</span>

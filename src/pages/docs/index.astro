@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { sortByDate } from '../../lib/content/sort';
+import { toListingExplorerItem } from '../../lib/content/frontmatter';
+
+const rawEntries = sortByDate(await getCollection('docs'));
+const entries = rawEntries.map((entry) => toListingExplorerItem('docs', entry, '技术文档'));
+---
+<BaseLayout title="技术文档｜古月居" description="工程经验、排障记录、架构思考和工具实践。">
+  <PageHero eyebrow="DOCS" title="技术文档" desc="工程经验、排障记录、架构思考和工具实践。" tone="tech" />
+
+  <VisualStoryPanel
+    eyebrow="ENGINEERING LANDSCAPE"
+    title="让技术文档也有风景"
+    desc="排障、架构、工具和工作流不必全是密集文字。这里用更舒展的图文节奏，把工程经验放进一个更适合长期回看的空间。"
+    image="/images/covers/docs.svg"
+    href={'/docs/docker-mac-space'}
+    cta="阅读一篇技术记录"
+    tone="tech"
+    cards={[
+      { title: '真实排障', desc: '记录问题发生、判断路径和最终修复方式。', image: '/images/covers/docs.svg', href: '/docs', label: 'DEBUG' },
+      { title: '工程方法', desc: '把常用工作流和配置策略沉淀成可复用文档。', image: '/images/covers/garden.svg', href: '/garden', label: 'METHOD' },
+      { title: '持续更新', desc: '不是一次性文章，而是会随着实践继续修订的经验库。', image: '/images/covers/default.svg', href: '/archive', label: 'EVERGREEN' },
+    ]}
+  />
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title="技术文档浏览" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,33 @@
+@import "./themes.generated.css";
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+[data-motion='calm'] {
+  --theme-motion-scale: 0;
+}
+
+[data-motion='standard'] {
+  --theme-motion-scale: 1;
+}
+
+[data-motion='immersive'] {
+  --theme-motion-scale: 1.35;
+}
+
+@media (max-width: 640px) {
+  [data-motion='immersive'] {
+    --theme-motion-scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-motion-scale: 0;
+  }
+}

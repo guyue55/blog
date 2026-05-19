@@ -1,0 +1,27 @@
+---
+import { withBase } from '../../lib/navigation/paths';
+
+const { previous, next } = Astro.props;
+---
+{(previous || next) && (
+  <nav class="grid gap-3 md:grid-cols-2">
+    {previous && (
+      <a href={withBase(previous.href)} class="group rounded-[1.5rem] border border-black/5 bg-white/55 p-4 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+        <p class="text-xs text-slate-400">上一篇</p>
+        <h3 class="mt-2 line-clamp-1 font-semibold text-slate-950 dark:text-white">{previous.title}</h3>
+        <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-500 dark:text-slate-300">{previous.description}</p>
+      </a>
+    )}
+
+    {next && (
+      <a href={withBase(next.href)} class:list={[
+        'group rounded-[1.5rem] border border-black/5 bg-white/55 p-4 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10',
+        previous ? 'md:text-right' : 'md:col-start-2 md:text-right',
+      ]}>
+        <p class="text-xs text-slate-400">下一篇</p>
+        <h3 class="mt-2 line-clamp-1 font-semibold text-slate-950 dark:text-white">{next.title}</h3>
+        <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-500 dark:text-slate-300">{next.description}</p>
+      </a>
+    )}
+  </nav>
+)}

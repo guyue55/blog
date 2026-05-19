@@ -1,0 +1,330 @@
+html.intro-active {
+  overflow: hidden;
+}
+
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(226, 232, 240, 0.26), transparent 28rem),
+    linear-gradient(135deg, rgba(248, 245, 237, 0.96), rgba(226, 232, 240, 0.96));
+  color: #0f172a;
+  opacity: 1;
+  transition: opacity 520ms ease, visibility 520ms ease;
+}
+
+.dark .site-intro {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(148, 163, 184, 0.18), transparent 30rem),
+    linear-gradient(135deg, rgba(10, 14, 22, 0.98), rgba(21, 28, 42, 0.98));
+  color: #f8fafc;
+}
+
+.site-intro--hide {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-intro__sky {
+  position: relative;
+  display: grid;
+  min-height: min(620px, 100dvh);
+  width: min(720px, calc(100vw - 2rem));
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 2.25rem;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.78), transparent 9rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.24));
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(22px);
+}
+
+.dark .site-intro__sky {
+  border-color: rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.12), transparent 9rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.34);
+}
+
+.site-intro__moon {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  height: 6.8rem;
+  width: 6.8rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.86) 42%, rgba(203, 213, 225, 0.64));
+  box-shadow:
+    0 0 42px rgba(255, 255, 255, 0.78),
+    0 0 90px rgba(147, 197, 253, 0.2);
+  animation: introMoon 1600ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.site-intro__orbit {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  border: 1px solid rgba(100, 116, 139, 0.18);
+  border-radius: 999px;
+  transform: translate(-50%, -8%) rotate(-8deg);
+  animation: introOrbit 2200ms ease both;
+}
+
+.site-intro__orbit--one {
+  height: 13rem;
+  width: 25rem;
+}
+
+.site-intro__orbit--two {
+  height: 17rem;
+  width: 34rem;
+  animation-delay: 120ms;
+}
+
+.site-intro__particles {
+  position: absolute;
+  inset: 0;
+}
+
+.site-intro__particles span {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  height: 0.26rem;
+  width: 0.26rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.36);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.28);
+  opacity: 0;
+  animation: introParticle 1800ms ease both;
+  animation-delay: calc(var(--i) * 42ms);
+}
+
+.dark .site-intro__particles span {
+  background: rgba(191, 219, 254, 0.5);
+  box-shadow: 0 0 20px rgba(191, 219, 254, 0.36);
+}
+
+.site-intro__content {
+  position: relative;
+  z-index: 1;
+  margin-top: 9rem;
+  padding: 0 1.4rem;
+  text-align: center;
+  animation: introContent 1500ms cubic-bezier(.2, .8, .2, 1) 380ms both;
+}
+
+.site-intro__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: rgba(100, 116, 139, 0.82);
+}
+
+.dark .site-intro__eyebrow {
+  color: rgba(203, 213, 225, 0.78);
+}
+
+.site-intro__title {
+  margin-top: 0.6rem;
+  font-size: clamp(2.4rem, 9vw, 5.4rem);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.site-intro__subtitle {
+  margin-top: 1rem;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: rgba(71, 85, 105, 0.86);
+}
+
+.dark .site-intro__subtitle {
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.site-intro__skip {
+  position: absolute;
+  right: 1.2rem;
+  bottom: max(1.2rem, env(safe-area-inset-bottom));
+  min-height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.66);
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  color: rgba(51, 65, 85, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+.dark .site-intro__skip {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(226, 232, 240, 0.86);
+}
+
+@keyframes introMoon {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(1.4rem) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes introOrbit {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8%) rotate(-8deg) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -8%) rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes introParticle {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.6);
+  }
+  50% {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 0.18;
+    transform: translateY(-1rem) scale(1);
+  }
+}
+
+@keyframes introContent {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-intro {
+    padding: 0.85rem;
+  }
+
+  .site-intro__sky {
+    min-height: min(560px, calc(100dvh - 1.7rem));
+    width: 100%;
+    border-radius: 1.6rem;
+  }
+
+  .site-intro__moon {
+    height: 5rem;
+    width: 5rem;
+  }
+
+  .site-intro__orbit--one {
+    height: 10rem;
+    width: 18rem;
+  }
+
+  .site-intro__orbit--two {
+    height: 13rem;
+    width: 24rem;
+  }
+
+  .site-intro__content {
+    margin-top: 7.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-intro,
+  .site-intro *,
+  .site-intro::before,
+  .site-intro::after {
+    animation: none !important;
+    transition-duration: 80ms !important;
+  }
+}
+
+/* INTRO THEME VARIANTS v9.0 */
+.site-intro {
+  background:
+    radial-gradient(circle at 50% 42%, var(--theme-moon, rgba(226, 232, 240, 0.26)), transparent 28rem),
+    linear-gradient(135deg, color-mix(in srgb, var(--theme-bg, #f8f5ed), white 8%), color-mix(in srgb, var(--theme-surface-muted, #e2e8f0), white 12%));
+  color: var(--theme-text, #0f172a);
+}
+
+.site-intro__sky {
+  border-color: var(--theme-paper-line, rgba(15, 23, 42, 0.08));
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.72), transparent 9rem),
+    linear-gradient(145deg, color-mix(in srgb, var(--theme-surface, #fff), transparent 28%), color-mix(in srgb, var(--theme-paper, rgba(255,255,255,0.42)), transparent 20%));
+}
+
+.site-intro__moon {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.96), color-mix(in srgb, var(--theme-surface, #f8fafc), white 18%) 42%, color-mix(in srgb, var(--theme-accent, #93c5fd), transparent 54%));
+  box-shadow:
+    0 0 42px color-mix(in srgb, var(--theme-surface, #fff), transparent 22%),
+    0 0 90px color-mix(in srgb, var(--theme-accent, #93c5fd), transparent 75%);
+}
+
+.site-intro__particles span {
+  background: color-mix(in srgb, var(--theme-accent, #3b82f6), transparent 55%);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--theme-accent, #3b82f6), transparent 70%);
+}
+
+.site-intro__eyebrow,
+.site-intro__subtitle {
+  color: color-mix(in srgb, var(--theme-text-muted, #64748b), transparent 10%);
+}
+
+[data-theme='classic-paper'] .site-intro__moon::after,
+[data-theme='forest-calm'] .site-intro__moon::after,
+[data-theme='minimal-paper'] .site-intro__moon::after,
+[data-theme='tech-mist'] .site-intro__moon::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  color: color-mix(in srgb, var(--theme-accent, #4a6fa5), transparent 16%);
+  font-size: 1.35rem;
+  font-weight: 800;
+  content: var(--theme-intro-symbol, '月');
+}
+
+[data-theme='tech-mist'] .site-intro__orbit {
+  border-color: color-mix(in srgb, var(--theme-accent, #2563eb), transparent 58%);
+}
+
+[data-theme='minimal-paper'] .site-intro__particles,
+[data-theme='minimal-paper'] .site-intro__orbit--two {
+  display: none;
+}
+
+[data-motion='calm'] .site-intro__particles {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  [data-theme='tech-mist'] .site-intro__orbit--two,
+  [data-theme='classic-paper'] .site-intro__orbit--two,
+  [data-theme='forest-calm'] .site-intro__orbit--two {
+    opacity: 0.42;
+  }
+}

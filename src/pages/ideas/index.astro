@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { sortByDate } from '../../lib/content/sort';
+import { toListingExplorerItem } from '../../lib/content/frontmatter';
+
+const rawEntries = sortByDate(await getCollection('ideas'));
+const entries = rawEntries.map((entry) => toListingExplorerItem('ideas', entry, '灵感碎片'));
+---
+<BaseLayout title="灵感碎片｜古月居" description="保存还没有长大的想法，让它们慢慢发芽。">
+  <PageHero eyebrow="IDEAS" title="灵感碎片" desc="保存还没有长大的想法，让它们慢慢发芽。" tone="garden" />
+
+  <VisualStoryPanel
+    eyebrow="SEED WALL"
+    title="让还没成熟的想法，也有被认真保存的位置"
+    desc="灵感不必一开始就完整。它可以先像种子一样被放进花园，在未来某一天长成文章、项目或产品。"
+    image="/images/covers/ideas.svg"
+    href={'/ideas/ai-experiments-are-assets'}
+    cta="看看灵感碎片"
+    tone="garden"
+    cards={[
+      { title: '还未成形', desc: '先保存，不急着定义。让想法保持开放。', image: '/images/covers/ideas.svg', href: '/ideas', label: 'SEED' },
+      { title: '慢慢连接', desc: '当它和文章、项目发生关系，就开始真正生长。', image: '/images/covers/garden.svg', href: '/garden', label: 'GROW' },
+      { title: '变成作品', desc: '有些碎片最终会进入产品、文档或复盘。', image: '/images/covers/projects.svg', href: '/projects', label: 'WORK' },
+    ]}
+  />
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title="灵感浏览" />
+    </div>
+  </section>
+</BaseLayout>

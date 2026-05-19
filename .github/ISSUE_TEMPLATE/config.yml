@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Command reference
+    url: https://github.com/guyue55/blog/blob/main/docs/COMMAND_REFERENCE.md
+    about: Check available project commands before opening an issue.

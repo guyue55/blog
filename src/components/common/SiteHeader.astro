@@ -1,0 +1,112 @@
+---
+import { navigationConfig } from '../../config/navigation';
+import { siteConfig } from '../../config/site';
+import { withBase, withoutTrailingSlash } from '../../lib/navigation/paths';
+import ThemeToggle from './ThemeToggle.astro';
+
+const desktopNavigation = navigationConfig.filter((item) => ['main', 'secondary'].includes(item.group ?? 'main') || item.href === '/archive');
+const mobileNavigation = navigationConfig;
+const basePath = withoutTrailingSlash(import.meta.env.BASE_URL || '/');
+const rawPathname = withoutTrailingSlash(Astro.url.pathname || '/');
+const currentPath = basePath && basePath !== '/' && rawPathname.startsWith(basePath)
+  ? withoutTrailingSlash(rawPathname.slice(basePath.length) || '/')
+  : rawPathname;
+
+function isActivePath(href: string) {
+  const normalizedHref = withoutTrailingSlash(href);
+  const archiveLikePaths = ['/archive', '/tags', '/status'];
+
+  if (normalizedHref === '/') return currentPath === '/';
+  if (normalizedHref === '/archive') {
+    return archiveLikePaths.some((path) => currentPath === path || currentPath.startsWith(`${path}/`));
+  }
+
+  return currentPath === normalizedHref || currentPath.startsWith(`${normalizedHref}/`);
+}
+---
+<header class="sticky top-0 z-50 border-b border-black/5 bg-[#F8F5ED]/82 backdrop-blur-xl dark:border-white/10 dark:bg-[#10141C]/82">
+  <div class="mx-auto flex wide-container items-center justify-between gap-2 px-4 py-3 md:px-8">
+    <a href={withBase('/')} class="flex min-w-0 items-center gap-3 rounded-2xl pr-2 transition hover:bg-white/45 dark:hover:bg-white/5">
+      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-stone-50 shadow-lg dark:bg-stone-50 dark:text-slate-950 sm:h-11 sm:w-11">月</div>
+      <div class="min-w-0">
+        <p class="truncate text-base font-semibold tracking-tight sm:text-lg">{siteConfig.name}</p>
+        <p class="hidden truncate text-xs text-slate-500 dark:text-slate-400 sm:block">code · life · ai · product</p>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-1 xl:flex" aria-label="主导航">
+      {desktopNavigation.map((item) => {
+        const active = isActivePath(item.href);
+        return (
+          <a
+            href={withBase(item.href)}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-3 py-2 text-sm transition hover:bg-white/80 hover:text-slate-950 dark:hover:bg-white/10 dark:hover:text-white',
+              active ? 'bg-white text-slate-950 shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-600 dark:text-slate-300',
+            ]}
+          >{item.label}</a>
+        );
+      })}
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <button type="button" data-search-trigger class="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white/70 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10" aria-label="搜索">⌕</button>
+      <ThemeToggle />
+      <button type="button" id="mobile-nav-toggle" class="flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-white/70 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 xl:hidden" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden border-t border-black/5 px-4 py-4 safe-bottom dark:border-white/10 xl:hidden" aria-hidden="true" data-mobile-nav-panel>
+    <div class="grid gap-2 rounded-3xl border border-black/5 bg-white/78 p-3 shadow-xl dark:border-white/10 dark:bg-[#151B26]/95">
+      {mobileNavigation.map((item) => {
+        const active = isActivePath(item.href);
+        return (
+          <a
+            href={withBase(item.href)}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-2xl px-4 py-3.5 text-base transition hover:bg-slate-100 dark:hover:bg-white/10',
+              active ? 'bg-slate-950 text-white shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-700 dark:text-slate-200',
+            ]}
+          >{item.label}</a>
+        );
+      })}
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const siteHeader = document.querySelector('header');
+  const mobileButton = document.getElementById('mobile-nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  function setMobileMenu(open) {
+    if (!mobileNav || !mobileButton) return;
+    mobileNav.classList.toggle('hidden', !open);
+    mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+    mobileButton.setAttribute('aria-expanded', String(open));
+    mobileButton.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  }
+
+  mobileButton?.addEventListener('click', () => {
+    const nextOpen = mobileNav?.classList.contains('hidden') ?? true;
+    setMobileMenu(nextOpen);
+  });
+
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenu(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMobileMenu(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!siteHeader?.contains(event.target)) setMobileMenu(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.matchMedia('(min-width: 1280px)').matches) setMobileMenu(false);
+  });
+</script>

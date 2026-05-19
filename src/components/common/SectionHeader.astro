@@ -1,0 +1,8 @@
+---
+const { eyebrow, title, desc } = Astro.props;
+---
+<div class="mb-8 flex flex-col gap-2">
+  {eyebrow && <p class="om-title-mark text-sm font-semibold tracking-[0.22em] text-amber-700 dark:text-amber-200">{eyebrow}</p>}
+  <h2 class="om-ink-line text-2xl font-semibold tracking-tight text-slate-950 dark:text-stone-50 md:text-3xl">{title}</h2>
+  {desc && <p class="max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 md:text-base">{desc}</p>}
+</div>

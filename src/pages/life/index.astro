@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import VisualStoryPanel from '../../components/common/VisualStoryPanel.astro';
+import ListingExplorer from '../../components/listing/ListingExplorer';
+import { sortByDate } from '../../lib/content/sort';
+import { toListingExplorerItem } from '../../lib/content/frontmatter';
+
+const rawEntries = sortByDate(await getCollection('life'));
+const entries = rawEntries.map((entry) => toListingExplorerItem('life', entry, '生活随笔'));
+---
+<BaseLayout title="生活随笔｜古月居" description="代码之外，还有生活、观察、照片和温度。">
+  <PageHero eyebrow="LIFE" title="生活随笔" desc="代码之外，还有生活、观察、照片和温度。" tone="life" />
+
+  <VisualStoryPanel
+    eyebrow="LIFE ALBUM"
+    title="生活让技术博客更像一个真实的人"
+    desc="这里放散步、咖啡、窗边植物、旅行和一些不那么功利的片刻。它们让网站更柔软，也让技术内容有了生活背景。"
+    image="/images/covers/life.svg"
+    href={'/life/life-is-not-opposite-of-code'}
+    cta="阅读生活随笔"
+    tone="life"
+    cards={[
+      { title: '散步与观察', desc: '慢一点的时间，常常能长出更好的想法。', image: '/images/covers/life.svg', href: '/life', label: 'WALK' },
+      { title: '咖啡与灵感', desc: '一些小想法不急着完成，先认真保存下来。', image: '/images/covers/ideas.svg', href: '/ideas', label: 'IDEA' },
+      { title: '工作与日常', desc: '代码、工具和生活空间其实一直互相影响。', image: '/images/covers/docs.svg', href: '/docs', label: 'DAILY' },
+    ]}
+  />
+  <section class="mx-auto wide-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+    <div class="page-list-shell">
+      <ListingExplorer client:load items={entries} title="生活随笔浏览" />
+    </div>
+  </section>
+</BaseLayout>

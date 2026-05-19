@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/common/SectionHeader.astro';
+import Badge from '../components/common/Badge.astro';
+import { withBase } from '../lib/navigation/paths';
+
+const identityCards = [
+  {
+    title: '我是怎样的人',
+    desc: '一个热爱生活的软件开发者，习惯把复杂问题拆开，把经验写清楚，也把灵感耐心养大。',
+  },
+  {
+    title: '我正在做什么',
+    desc: '把博客做成个人创作操作系统，让技术、产品、AI 与生活内容在同一空间里持续生长。',
+  },
+  {
+    title: '我想保留什么',
+    desc: '保留人的温度、内容的质感和系统性的表达，让网站既能被使用，也能被喜欢。',
+  },
+];
+
+const quickFacts = [
+  ['身份', '软件开发者 / AI 时代的创作者'],
+  ['长期主题', '技术文档、项目作品、AI 实验、生活记录'],
+  ['喜欢的工作方式', '文档先行、模块化构建、逐步打磨'],
+  ['偏爱的氛围', '自然闲适、古色古香、但不失科技感与现代感'],
+];
+
+const principles = [
+  '把问题写成文档，让经验可以复用。',
+  '把灵感留在花园里，让它慢慢长成作品。',
+  '把 AI 当成生产力伙伴，而不是噱头。',
+  '认真生活，也认真构建。',
+];
+
+const paths = [
+  { title: '如果你想先快速认识我', desc: '可以从 Now、Uses 和 About 这三类页面入手，看我正在做什么、如何工作、关心什么。', href: '/now', cta: '查看 Now 页面' },
+  { title: '如果你更想看我做过什么', desc: '项目作品集、产品复盘和 AI 实验室，能更快体现我的方法和输出。', href: '/projects', cta: '查看项目作品' },
+  { title: '如果你想感受这个网站的气质', desc: '生活随笔、灵感碎片和数字花园，会让这个空间更像一个真实的人。', href: '/life', cta: '去看看生活切片' },
+];
+
+const timeline = [
+  { date: '现在', title: '把古月居打磨成个人创作操作系统', desc: '持续统一主题、页面气质、内容结构和维护体验。' },
+  { date: '最近', title: '强化 AI 与工程工作流', desc: '围绕 Agent、MCP、CLI 工作流和创作效率做持续实验。' },
+  { date: '长期', title: '把经验沉淀成文档，把思考长成作品', desc: '希望技术记录不只是解决问题，也能成为长期资产。' },
+];
+
+const faqs = [
+  { q: '这个网站和普通博客有什么不同？', a: '我不希望它只是一个发布文章的容器，而是一个把技术、项目、AI、生活和灵感放在一起持续生长的个人创作系统。' },
+  { q: '你最在意这个网站的什么？', a: '可持续维护、阅读舒适度、真实感，以及内容之间能不能互相连接。' },
+  { q: '如果想合作或交流，从哪里开始比较好？', a: '可以先从项目作品、技术文档或 About 页面了解我，然后再决定要不要进一步交流。' },
+];
+---
+<BaseLayout title="关于我｜古月居" description="认识古月：一个热爱生活的软件开发者，也是在 AI 时代持续写作、构建和生活的人。">
+  <section class="mx-auto editorial-container px-4 py-8 sm:px-5 md:px-8 md:py-14">
+    <div class="grid gap-6 lg:grid-cols-[0.96fr_1.04fr] lg:items-stretch">
+      <div class="om-paper-card rounded-[1.75rem] border border-black/5 p-6 shadow-sm dark:border-white/10 md:rounded-[2rem] md:p-8">
+        <div class="mb-4 flex flex-wrap gap-2">
+          <Badge tone="warm">ABOUT ME</Badge>
+          <Badge tone="blue">AI Native Developer</Badge>
+          <Badge tone="green">生活 · 产品 · 代码</Badge>
+        </div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-amber-200/70 bg-amber-50/60 px-3 py-1 text-xs font-medium tracking-[0.18em] text-amber-800 shadow-sm backdrop-blur dark:border-amber-300/15 dark:bg-amber-300/10 dark:text-amber-100">
+          <span>✦</span>
+          NICE TO MEET YOU
+        </p>
+        <h1 class="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 dark:text-white md:text-5xl">
+          我是古月，
+          <span class="block bg-gradient-to-r from-slate-950 via-emerald-800 to-blue-800 bg-clip-text text-transparent dark:from-stone-50 dark:via-emerald-200 dark:to-blue-200">一个热爱生活的软件开发者。</span>
+        </h1>
+        <div class="mt-6 space-y-4 text-base leading-8 text-slate-600 dark:text-slate-300">
+          <p>我喜欢把想法做成产品，把问题写成文档，把日常记录成故事，也把灵感慢慢养成作品。</p>
+          <p>这个页面不只是“自我介绍”，它更像一张比较完整的个人说明书：你可以知道我在意什么、如何工作、为什么做这个网站，以及从哪里开始认识我。</p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={withBase('/now')} class="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white shadow-xl shadow-slate-950/15 transition motion-safe:hover:-translate-y-0.5 dark:bg-stone-50 dark:text-slate-950">现在在做什么 →</a>
+          <a href={withBase('/uses')} class="inline-flex items-center gap-2 rounded-full border border-amber-200/70 bg-white/70 px-5 py-3 text-sm font-medium text-slate-900 shadow-sm backdrop-blur transition motion-safe:hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/5 dark:text-white">我的工具箱</a>
+          <a href={withBase('/projects')} class="inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/80 px-5 py-3 text-sm font-medium text-slate-900 shadow-sm transition motion-safe:hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/5 dark:text-white">项目作品集</a>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="overflow-hidden rounded-[1.6rem] border border-black/5 bg-white/70 shadow-sm dark:border-white/10 dark:bg-white/5 sm:col-span-2">
+          <img src={withBase('/images/covers/life.svg')} alt="生活与创作" class="h-52 w-full object-cover md:h-60" loading="eager" />
+          <div class="grid gap-4 p-5 md:grid-cols-[1fr_auto] md:items-end md:p-6">
+            <div>
+              <p class="text-xs font-semibold tracking-[0.22em] text-amber-700 dark:text-amber-200">A QUIET STUDIO</p>
+              <h2 class="mt-2 text-xl font-semibold text-slate-950 dark:text-white md:text-2xl">这个网站更像一间月光下的书房</h2>
+              <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">一半放代码，一半放月光；一边处理工程问题，一边认真记录生活、灵感和创作过程。</p>
+            </div>
+            <div class="rounded-2xl border border-black/5 bg-amber-50/70 px-4 py-3 text-sm leading-6 text-amber-900 shadow-sm dark:border-amber-300/15 dark:bg-amber-300/10 dark:text-amber-100">“把问题写成文档，把灵感养成作品。”</div>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-[1.5rem] border border-black/5 bg-white/70 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <img src={withBase('/images/covers/projects.svg')} alt="项目作品" class="h-44 w-full object-cover" loading="lazy" />
+          <div class="p-5">
+            <p class="text-xs font-semibold tracking-[0.2em] text-slate-400">PROJECTS</p>
+            <p class="mt-2 text-base font-semibold text-slate-950 dark:text-white">我会把想法做成能被使用的东西</p>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-[1.5rem] border border-black/5 bg-white/70 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <img src={withBase('/images/covers/ai-lab.svg')} alt="AI 实验" class="h-44 w-full object-cover" loading="lazy" />
+          <div class="p-5">
+            <p class="text-xs font-semibold tracking-[0.2em] text-slate-400">AI LAB</p>
+            <p class="mt-2 text-base font-semibold text-slate-950 dark:text-white">我也在持续探索 AI 如何真正进入工作流</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto editorial-container px-4 py-6 sm:px-5 md:px-8 md:py-10">
+    <SectionHeader eyebrow="IDENTITY" title="关于我的几个切面" desc="除了职业身份，更想让这个页面呈现我的工作方式、长期兴趣，以及这个网站背后的气质。" />
+    <div class="grid gap-4 lg:grid-cols-3">
+      {identityCards.map((card) => (
+        <div class="rounded-[1.5rem] border border-black/5 bg-white/70 p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <h3 class="text-lg font-semibold text-slate-950 dark:text-white">{card.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto editorial-container px-4 py-6 sm:px-5 md:px-8 md:py-10">
+    <div class="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+      <div class="rounded-[1.75rem] border border-black/5 bg-white/70 p-6 shadow-sm dark:border-white/10 dark:bg-white/5 md:p-8">
+        <SectionHeader eyebrow="QUICK FACTS" title="快速了解我" desc="如果你更偏爱结构化信息，这里是一份更简洁的个人索引。" />
+        <div class="grid gap-4">
+          {quickFacts.map(([label, value]) => (
+            <div class="rounded-2xl border border-black/5 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5">
+              <p class="text-xs font-semibold tracking-[0.2em] text-slate-400">{label}</p>
+              <p class="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-200">{value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="rounded-[1.75rem] border border-black/5 bg-gradient-to-br from-slate-950 to-indigo-950 p-6 text-white shadow-xl shadow-slate-900/10 dark:border-white/10 md:p-8">
+        <SectionHeader eyebrow="PRINCIPLES" title="我在意的事" desc="有些原则会直接影响我怎么写、怎么做、怎么组织这个网站。" />
+        <div class="grid gap-3">
+          {principles.map((item) => (
+            <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm leading-7 text-slate-200">{item}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto editorial-container px-4 py-6 sm:px-5 md:px-8 md:py-10">
+    <SectionHeader eyebrow="START HERE" title="如果你想从不同角度认识我" desc="有人先看作品，有人先看文档，也有人会先看生活内容。这里给你三个入口。" />
+    <div class="grid gap-5 lg:grid-cols-3">
+      {paths.map((item) => (
+        <a href={withBase(item.href)} class="group rounded-[1.6rem] border border-black/5 bg-white/70 p-6 shadow-sm transition motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg motion-safe:hover:shadow-slate-900/5 dark:border-white/10 dark:bg-white/5">
+          <h3 class="text-xl font-semibold text-slate-950 dark:text-white">{item.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.desc}</p>
+          <div class="mt-6 text-sm font-medium text-slate-900 dark:text-white">{item.cta} →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto editorial-container px-4 py-6 sm:px-5 md:px-8 md:py-10">
+    <div class="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+      <div>
+        <SectionHeader eyebrow="TIMELINE" title="我现在想把什么慢慢做成" desc="这不是完整简历，而是一条更贴近当前状态的生长轨迹。" />
+        <div class="rounded-[1.75rem] border border-black/5 bg-white/70 p-6 shadow-sm dark:border-white/10 dark:bg-white/5 md:p-8">
+          {timeline.map((item, index) => (
+            <div class="relative flex gap-4 pb-6 last:pb-0">
+              {index !== timeline.length - 1 && <div class="absolute left-[0.35rem] top-6 h-full w-px bg-slate-200 dark:bg-white/10"></div>}
+              <div class="relative mt-1 h-3 w-3 rounded-full bg-slate-950 ring-4 ring-white dark:bg-stone-50 dark:ring-slate-900"></div>
+              <div>
+                <div class="text-xs text-slate-400">{item.date}</div>
+                <p class="mt-1 text-base font-semibold text-slate-950 dark:text-white">{item.title}</p>
+                <p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="rounded-[1.75rem] border border-black/5 bg-white/70 p-6 shadow-sm dark:border-white/10 dark:bg-white/5 md:p-8">
+        <SectionHeader eyebrow="FAQ" title="一些关于我的常见问题" desc="把这页做成一个更完整的 About 页面，也意味着它应该回答一些大家通常想知道的事。" />
+        <div class="space-y-4">
+          {faqs.map((item) => (
+            <details class="group rounded-2xl border border-black/5 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-slate-950 dark:text-white">
+                <span>{item.q}</span>
+                <span class="text-slate-400 transition group-open:rotate-45">＋</span>
+              </summary>
+              <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

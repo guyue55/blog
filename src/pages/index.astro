@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import CreationDesk from '../components/home/CreationDesk.astro';
+import ContentMap from '../components/home/ContentMap.astro';
+import FeaturedContent from '../components/home/FeaturedContent.astro';
+import ProjectShowcase from '../components/home/ProjectShowcase.astro';
+import ExtraSections from '../components/home/ExtraSections.astro';
+import HomeFoldSection from '../components/home/HomeFoldSection.astro';
+import AtmosphereGallery from '../components/home/AtmosphereGallery.astro';
+import HomeFoldController from '../components/home/HomeFoldController.astro';
+import CommandPalette from '../components/search/CommandPalette';
+import { homeFoldConfig } from '../config/home-fold';
+
+const folds = homeFoldConfig.sections;
+---
+<BaseLayout>
+  <CommandPalette client:load />
+  <HeroSection>
+    <CreationDesk />
+  </HeroSection>
+
+  <AtmosphereGallery />
+
+  <HomeFoldSection {...folds.contentMap} storagePrefix={homeFoldConfig.storagePrefix}>
+    <ContentMap showHeader={false} embedded />
+  </HomeFoldSection>
+
+  <HomeFoldSection {...folds.featured} storagePrefix={homeFoldConfig.storagePrefix}>
+    <FeaturedContent showHeader={false} embedded />
+  </HomeFoldSection>
+
+  <HomeFoldSection {...folds.projects} storagePrefix={homeFoldConfig.storagePrefix}>
+    <ProjectShowcase showHeader={false} embedded />
+  </HomeFoldSection>
+
+  <HomeFoldSection {...folds.extra} storagePrefix={homeFoldConfig.storagePrefix}>
+    <ExtraSections />
+  </HomeFoldSection>
+
+  <HomeFoldController />
+</BaseLayout>

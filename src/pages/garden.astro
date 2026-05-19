@@ -1,0 +1,100 @@
+---
+import VisualStoryPanel from '../components/common/VisualStoryPanel.astro';
+import PageHero from '../components/common/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentStatsPanel from '../components/garden/ContentStatsPanel.astro';
+import GardenGraph from '../components/garden/GardenGraph.astro';
+import { getAllContentEntries } from '../lib/content/taxonomy';
+import { getContentStats } from '../lib/content/stats';
+import { buildGardenGraph } from '../lib/garden/graph';
+import { getIdeaEvolution, getProjectRelations } from '../lib/relations';
+import { withBase } from '../lib/navigation/paths';
+
+const entries = await getAllContentEntries();
+const stats = getContentStats(entries);
+const graph = buildGardenGraph(entries);
+const evolutions = await getIdeaEvolution();
+const projectRelations = await getProjectRelations();
+---
+<BaseLayout title="数字花园｜古月居" description="让文章、项目、灵感和生活互相连接，慢慢长成知识网络。">
+  <PageHero eyebrow="DIGITAL GARDEN" title="数字花园" desc="这里不是简单的文章归档，而是技术文档、项目、AI 实验、复盘、生活和灵感之间的连接网络。" tone="garden" />
+
+  <VisualStoryPanel
+    eyebrow="RELATIONS"
+    title="内容之间应该互相照亮"
+    desc="真正有用的个人站不是一篇篇孤立文章，而是能看到灵感如何变成项目、项目如何长出文档、生活如何让技术表达更像真实的人。"
+    image="/images/covers/garden.svg"
+    href={'/archive'}
+    cta="查看全部归档"
+    tone="garden"
+    cards={[
+      { title: '图谱关系', desc: '通过节点与连线看到内容之间的显性关联。', image: '/images/covers/garden.svg', label: 'GRAPH' },
+      { title: '灵感演化', desc: '让还没成熟的想法也能留下生长轨迹。', image: '/images/covers/ideas.svg', href: '/ideas', label: 'IDEA' },
+      { title: '项目周边', desc: '围绕项目自动聚合文档、实验与复盘。', image: '/images/covers/projects.svg', href: '/projects', label: 'PROJECT' },
+    ]}
+  />
+
+  <section class="mx-auto editorial-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+
+    <div class="grid gap-6">
+      <ContentStatsPanel stats={stats} />
+      <GardenGraph graph={graph} />
+
+      <section class="grid gap-4 lg:grid-cols-2">
+        <details class="group rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold tracking-[0.2em] text-purple-700 dark:text-purple-300">IDEA EVOLUTION</p>
+              <h2 class="mt-2 text-lg font-semibold text-slate-950 dark:text-white">灵感演化路径</h2>
+              <p class="mt-2 text-sm text-slate-500 dark:text-slate-300">查看灵感如何慢慢长成文章、项目或实验。</p>
+            </div>
+            <span class="rounded-full bg-slate-100 px-3 py-2 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+          </summary>
+          <div class="mt-5 grid gap-3">
+            {evolutions.length > 0 ? evolutions.map((item) => (
+              <div class="rounded-2xl bg-white/60 p-4 dark:bg-white/10">
+                <p class="text-sm font-medium text-slate-950 dark:text-white">{item.idea.title}</p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {item.targets.map((target) => (
+                    <a href={withBase(target.href)} class="rounded-full bg-white px-3 py-2 text-xs text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                      → {target.title}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )) : (
+              <p class="text-sm text-slate-500 dark:text-slate-300">暂时还没有明确的灵感演化关系。</p>
+            )}
+          </div>
+        </details>
+
+        <details class="group rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold tracking-[0.2em] text-emerald-700 dark:text-emerald-300">PROJECT LINKS</p>
+              <h2 class="mt-2 text-lg font-semibold text-slate-950 dark:text-white">项目关联内容</h2>
+              <p class="mt-2 text-sm text-slate-500 dark:text-slate-300">查看项目周围长出的文档、实验和复盘。</p>
+            </div>
+            <span class="rounded-full bg-slate-100 px-3 py-2 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+          </summary>
+          <div class="mt-5 grid gap-3">
+            {projectRelations.length > 0 ? projectRelations.map((item) => (
+              <div class="rounded-2xl bg-white/60 p-4 dark:bg-white/10">
+                <p class="text-sm font-medium text-slate-950 dark:text-white">{item.project.title}</p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {item.related.map((target) => (
+                    <a href={withBase(target.href)} class="rounded-full bg-white px-3 py-2 text-xs text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                      {target.title}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )) : (
+              <p class="text-sm text-slate-500 dark:text-slate-300">暂时还没有项目关联内容。</p>
+            )}
+          </div>
+        </details>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,230 @@
+.prose-guyue {
+  max-width: 72ch;
+  line-height: 1.9;
+  font-size: 1.04rem;
+  letter-spacing: 0.01em;
+}
+
+.prose-guyue > :first-child {
+  margin-top: 0;
+}
+
+.prose-guyue > * + * {
+  margin-top: 1.15em;
+}
+
+.prose-guyue h1,
+.prose-guyue h2,
+.prose-guyue h3 {
+  color: var(--color-text);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+
+.prose-guyue h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.75em;
+  padding-top: 0.2rem;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+}
+
+.prose-guyue h3 {
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+}
+
+.prose-guyue h2 + p,
+.prose-guyue h3 + p {
+  margin-top: 0.7rem;
+}
+
+.prose-guyue p,
+.prose-guyue li {
+  color: var(--color-text-muted);
+}
+
+.prose-guyue p {
+  margin-bottom: 1.1em;
+  text-wrap: pretty;
+}
+
+.prose-guyue ul,
+.prose-guyue ol {
+  padding-left: 1.35rem;
+}
+
+.prose-guyue li + li {
+  margin-top: 0.35em;
+}
+
+.prose-guyue a {
+  color: var(--color-blue);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-blue), transparent 60%);
+}
+
+.prose-guyue blockquote {
+  margin: 1.8rem 0;
+  border-left: 3px solid color-mix(in srgb, var(--color-blue), transparent 35%);
+  border-radius: 0 1rem 1rem 0;
+  background: color-mix(in srgb, var(--color-blue), transparent 94%);
+  padding: 1rem 1.25rem;
+  color: var(--color-text);
+}
+
+.prose-guyue img {
+  margin: 2rem auto;
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+}
+
+.prose-guyue pre {
+  overflow: auto;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.12);
+}
+
+.prose-guyue code {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.prose-guyue :not(pre) > code {
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-blue), transparent 90%);
+  padding: 0.12rem 0.35rem;
+  color: var(--color-text);
+  font-size: 0.92em;
+}
+
+.article-shell {
+  scroll-margin-top: 6rem;
+}
+
+.article-hero {
+  position: relative;
+}
+
+.article-reading-grid {
+  align-items: start;
+}
+
+.toc-card {
+  max-height: calc(100vh - 8rem);
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  .prose-guyue {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.82;
+  }
+
+  .prose-guyue h2 {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .article-shell {
+    padding-top: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .article-reading-grid {
+    grid-template-columns: minmax(0, 72ch) 230px;
+  }
+}
+
+
+.prose-guyue table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose-guyue pre {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose-guyue :target {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 640px) {
+  .prose-guyue blockquote {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0.9rem 1rem;
+  }
+
+  .prose-guyue pre {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+    border-radius: 1rem;
+    font-size: 0.86rem;
+  }
+}
+
+
+.article-reading-brief {
+  position: relative;
+  overflow: hidden;
+}
+
+.article-reading-brief::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 10%, color-mix(in srgb, var(--color-warm), transparent 84%), transparent 18rem),
+    radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--color-blue), transparent 88%), transparent 18rem);
+}
+
+.article-reading-brief > * {
+  position: relative;
+  z-index: 1;
+}
+
+.prose-guyue {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-paper-line), transparent 40%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-paper-line), transparent 70%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center top;
+}
+
+.prose-guyue > h2 {
+  border-top: 1px solid color-mix(in srgb, var(--color-text-muted), transparent 86%);
+  padding-top: 1.4rem;
+}
+
+.prose-guyue hr {
+  margin: 2.8rem auto;
+  width: 7rem;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-warm), transparent 58%);
+}
+
+.prose-guyue > p:first-of-type {
+  color: var(--color-text);
+  font-size: 1.08em;
+  line-height: 1.95;
+}
+
+@media (max-width: 768px) {
+  .prose-guyue {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    background-size: 24px 24px;
+  }
+}

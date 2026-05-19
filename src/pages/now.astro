@@ -1,0 +1,74 @@
+---
+import VisualStoryPanel from '../components/common/VisualStoryPanel.astro';
+import PageHero from '../components/common/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/common/Badge.astro';
+
+const nowItems = [
+  {
+    tone: 'blue',
+    label: 'Building',
+    title: '古月居个人创作系统',
+    desc: '继续把它从 Astro 静态站推进成可以长期维护的个人数字花园。',
+    details: ['内容脚手架', '数字花园图谱', '阅读体验优化', '部署与维护文档'],
+  },
+  {
+    tone: 'purple',
+    label: 'Exploring',
+    title: 'AI Native 工作流',
+    desc: '探索 Agent、MCP、CLI、静态 AI 应用和个人自动化。',
+    details: ['飞书 MCP', 'ADK Agent', 'Codex / Gemini CLI', '静态前端 AI 工具'],
+  },
+  {
+    tone: 'green',
+    label: 'Living',
+    title: '保持生活感',
+    desc: '技术博客也应该有真实的人味，记录散步、照片、旅行和日常观察。',
+    details: ['生活切片', '照片整理', '城市观察', '长期记录'],
+  },
+];
+---
+<BaseLayout title="现在在做什么｜古月居" description="记录最近正在构建、学习、试验和关注的事情。">
+  <PageHero eyebrow="NOW" title="现在在做什么" desc="这是一个动态页面，用来记录当前正在构建、学习、试验和关注的事情。" tone="life" />
+
+  <VisualStoryPanel
+    eyebrow="CURRENT FOCUS"
+    title="把当前状态摊开放在桌面上"
+    desc="Now 页面不是简历，也不是公告栏，而是一张当前工作台：正在构建什么、正在探索什么、如何保持生活感。"
+    image="/images/covers/life.svg"
+    href={'/projects'}
+    cta="查看项目作品"
+    tone="life"
+    cards={[
+      { title: '正在构建', desc: '让个人站更像一个长期创作系统。', image: '/images/covers/projects.svg', href: '/projects', label: 'BUILD' },
+      { title: '正在探索', desc: '把 AI 和工程工作流变成可复用资产。', image: '/images/covers/ai-lab.svg', href: '/ai-lab', label: 'EXPLORE' },
+      { title: '正在生活', desc: '保留散步、照片和一点不功利的观察。', image: '/images/covers/life.svg', href: '/life', label: 'LIFE' },
+    ]}
+  />
+
+  <section class="mx-auto editorial-container px-4 py-8 sm:px-5 md:px-8 md:py-12">
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {nowItems.map((item, index) => (
+        <details class="group rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm transition open:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:open:bg-white/10" open={index === 0}>
+          <summary class="cursor-pointer list-none">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <Badge tone={item.tone}>{item.label}</Badge>
+                <h2 class="mt-3 text-lg font-semibold text-slate-950 dark:text-white">{item.title}</h2>
+              </div>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+            </div>
+            <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.desc}</p>
+          </summary>
+
+          <div class="mt-5 grid gap-2">
+            {item.details.map((detail) => (
+              <div class="rounded-2xl bg-white/60 px-4 py-3 text-sm text-slate-600 dark:bg-white/10 dark:text-slate-300">{detail}</div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

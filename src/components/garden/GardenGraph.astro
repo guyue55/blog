@@ -1,0 +1,213 @@
+---
+import { withBase } from '../../lib/navigation/paths';
+import type { GardenGraphNode } from '../../lib/garden/graph';
+
+const { graph } = Astro.props;
+const nodes = graph.nodes ?? [];
+const edges = graph.edges ?? [];
+const nodeMap = new Map<string, GardenGraphNode>(nodes.map((node) => [node.id, node]));
+const collections = [...new Set(nodes.map((node) => node.collection))];
+
+const toneByCollection: Record<string, string> = {
+  docs: 'fill-blue-500',
+  projects: 'fill-emerald-500',
+  'ai-lab': 'fill-purple-500',
+  reviews: 'fill-sky-500',
+  life: 'fill-lime-500',
+  ideas: 'fill-amber-500',
+};
+
+const labelByCollection: Record<string, string> = {
+  docs: '技术文档',
+  projects: '项目',
+  'ai-lab': 'AI 实验',
+  reviews: '产品复盘',
+  life: '生活',
+  ideas: '灵感',
+};
+---
+<details
+  class="group rounded-[1.75rem] border border-black/5 bg-white/55 p-5 shadow-sm dark:border-white/10 dark:bg-white/5"
+  data-garden-graph
+  data-mobile-collapsible
+  open
+>
+  <summary class="flex cursor-pointer list-none flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-xs font-semibold tracking-[0.2em] text-blue-700 dark:text-blue-300">GARDEN GRAPH</p>
+      <h2 class="mt-2 text-lg font-semibold text-slate-950 dark:text-white">内容关系图谱</h2>
+      <p class="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-300">
+        支持按栏目筛选、节点悬浮高亮和点击跳转。小屏下默认收起，避免打断浏览节奏。
+      </p>
+    </div>
+    <span class="rounded-full bg-slate-100 px-3 py-2 text-xs text-slate-500 transition group-open:rotate-180 dark:bg-white/10 dark:text-slate-300">⌄</span>
+  </summary>
+
+  <div class="mt-5">
+    <div class="mb-4 flex flex-wrap gap-2 text-xs">
+      <button type="button" data-graph-filter="all" class="rounded-full bg-slate-900 px-3 py-2 text-white dark:bg-white dark:text-slate-900">全部</button>
+      {collections.map((collection) => (
+        <button type="button" data-graph-filter={collection} class="rounded-full bg-slate-100 px-3 py-2 text-slate-600 transition hover:bg-white dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/15">
+          {labelByCollection[collection] ?? collection}
+        </button>
+      ))}
+    </div>
+
+    <div class="overflow-hidden rounded-[1.5rem] bg-slate-950 p-3 md:overflow-x-auto">
+      <svg viewBox="0 0 840 560" class="h-[260px] w-full md:h-[420px] md:min-w-[680px]" data-graph-svg>
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3.5" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {edges.map((edge) => {
+          const source = nodeMap.get(edge.source);
+          const target = nodeMap.get(edge.target);
+          if (!source || !target) return null;
+          return (
+            <g
+              data-graph-edge
+              data-source={edge.source}
+              data-target={edge.target}
+              data-source-collection={source.collection}
+              data-target-collection={target.collection}
+            >
+              <line
+                x1={source.x}
+                y1={source.y}
+                x2={target.x}
+                y2={target.y}
+                stroke="rgba(148, 163, 184, 0.32)"
+                stroke-width={Math.max(1, edge.weight)}
+                class="transition-all duration-200"
+              />
+            </g>
+          );
+        })}
+
+        {nodes.map((node) => (
+          <a href={withBase(node.href)} data-graph-node data-node-id={node.id} data-collection={node.collection}>
+            <g class="group cursor-pointer">
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={node.radius + 7}
+                fill="rgba(255,255,255,0.06)"
+                filter="url(#glow)"
+                class="transition-all duration-200"
+              />
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={node.radius}
+                class={`${toneByCollection[node.collection] ?? 'fill-slate-400'} transition-all duration-200`}
+                opacity="0.92"
+              />
+              <text
+                x={node.x}
+                y={node.y + node.radius + 18}
+                text-anchor="middle"
+                class="fill-slate-200 text-[11px] font-medium"
+              >
+                {node.label.length > 14 ? `${node.label.slice(0, 14)}…` : node.label}
+              </text>
+              <title>{node.collectionLabel} · {node.label}</title>
+            </g>
+          </a>
+        ))}
+      </svg>
+    </div>
+
+    <div class="mt-5 rounded-2xl bg-slate-100 p-4 text-sm text-slate-600 dark:bg-white/10 dark:text-slate-300" data-graph-detail>
+      悬浮节点查看关系，高亮会显示直接相连的内容。
+    </div>
+  </div>
+</details>
+
+<script>
+  const graph = document.querySelector('[data-garden-graph]');
+  if (graph) {
+    if (window.matchMedia('(max-width: 767px)').matches) graph.removeAttribute('open');
+
+    const nodes = [...graph.querySelectorAll('[data-graph-node]')];
+    const edges = [...graph.querySelectorAll('[data-graph-edge]')];
+    const buttons = [...graph.querySelectorAll('[data-graph-filter]')];
+    const detail = graph.querySelector('[data-graph-detail]');
+
+    function setActiveFilter(collection) {
+      buttons.forEach((button) => {
+        const active = button.dataset.graphFilter === collection;
+        button.classList.toggle('bg-slate-900', active);
+        button.classList.toggle('text-white', active);
+      });
+
+      nodes.forEach((node) => {
+        const visible = collection === 'all' || node.dataset.collection === collection;
+        node.style.opacity = visible ? '1' : '0.14';
+        node.style.pointerEvents = visible ? 'auto' : 'none';
+      });
+
+      edges.forEach((edge) => {
+        const visible =
+          collection === 'all' ||
+          edge.dataset.sourceCollection === collection ||
+          edge.dataset.targetCollection === collection;
+        edge.style.opacity = visible ? '1' : '0.08';
+      });
+    }
+
+    function clearHighlight() {
+      nodes.forEach((node) => (node.style.filter = ''));
+      edges.forEach((edge) => {
+        edge.style.opacity = '';
+        edge.querySelector('line')?.setAttribute('stroke', 'rgba(148, 163, 184, 0.32)');
+      });
+      if (detail) detail.textContent = '悬浮节点查看关系，高亮会显示直接相连的内容。';
+    }
+
+    function highlightNode(node) {
+      const id = node.dataset.nodeId;
+      const related = new Set([id]);
+
+      edges.forEach((edge) => {
+        const connected = edge.dataset.source === id || edge.dataset.target === id;
+        if (connected) {
+          related.add(edge.dataset.source);
+          related.add(edge.dataset.target);
+          edge.style.opacity = '1';
+          edge.querySelector('line')?.setAttribute('stroke', 'rgba(255,255,255,0.72)');
+        } else {
+          edge.style.opacity = '0.08';
+        }
+      });
+
+      nodes.forEach((candidate) => {
+        const active = related.has(candidate.dataset.nodeId);
+        candidate.style.filter = active ? 'drop-shadow(0 0 12px rgba(255,255,255,0.5))' : 'grayscale(1)';
+        candidate.style.opacity = active ? '1' : '0.18';
+      });
+
+      if (detail) {
+        const title = node.querySelector('title')?.textContent || '内容节点';
+        detail.textContent = `当前节点：${title} · 直接关联 ${Math.max(related.size - 1, 0)} 个内容`;
+      }
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => setActiveFilter(button.dataset.graphFilter || 'all'));
+    });
+
+    nodes.forEach((node) => {
+      node.addEventListener('mouseenter', () => highlightNode(node));
+      node.addEventListener('mouseleave', clearHighlight);
+      node.addEventListener('focus', () => highlightNode(node));
+      node.addEventListener('blur', clearHighlight);
+    });
+  }
+</script>
+

@@ -1,0 +1,42 @@
+---
+import '../styles/intro.css';
+import '../styles/home-fold.css';
+import '../styles/oriental-modern.css';
+import IntroEffect from '../components/common/IntroEffect.astro';
+import '../styles/global.css';
+import SiteHeader from '../components/common/SiteHeader.astro';
+import SiteFooter from '../components/common/SiteFooter.astro';
+import Seo from '../components/common/Seo.astro';
+import ThemeScript from '../components/common/ThemeScript.astro';
+import { withBase } from '../lib/navigation/paths';
+import { siteConfig } from '../config/site';
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  image = siteConfig.ogImage,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10141C" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="manifest" href={withBase("/site.webmanifest")} />
+    <ThemeScript />
+    <Seo title={title} description={description} image={image} type={type} noindex={noindex} />
+  </head>
+  <body class="bg-page om-atmosphere">
+    <IntroEffect />
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <SiteHeader />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

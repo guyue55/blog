@@ -1,0 +1,90 @@
+---
+import { withBase } from '../../lib/navigation/paths';
+
+interface VisualCard {
+  title: string;
+  desc: string;
+  image: string;
+  href?: string;
+  label?: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  desc: string;
+  image: string;
+  href?: string;
+  cta?: string;
+  cards?: VisualCard[];
+  reverse?: boolean;
+  tone?: 'default' | 'tech' | 'life' | 'garden' | 'project';
+}
+
+const {
+  eyebrow,
+  title,
+  desc,
+  image,
+  href,
+  cta = '继续浏览',
+  cards = [],
+  reverse = false,
+  tone = 'default',
+} = Astro.props;
+
+const toneClass = {
+  default: 'from-amber-50/70 via-white/55 to-blue-50/45 dark:from-white/6 dark:via-slate-900/30 dark:to-blue-500/10',
+  tech: 'from-blue-50/72 via-white/54 to-violet-50/42 dark:from-blue-500/12 dark:via-slate-900/34 dark:to-violet-500/12',
+  life: 'from-amber-50/78 via-stone-50/62 to-emerald-50/45 dark:from-amber-300/12 dark:via-slate-900/32 dark:to-emerald-400/10',
+  garden: 'from-emerald-50/72 via-white/56 to-amber-50/48 dark:from-emerald-500/12 dark:via-slate-900/32 dark:to-amber-300/10',
+  project: 'from-violet-50/68 via-white/55 to-blue-50/46 dark:from-violet-500/12 dark:via-slate-900/32 dark:to-blue-400/10',
+}[tone];
+---
+<section class="mx-auto editorial-container px-4 py-6 sm:px-5 md:px-8 md:py-10" data-visual-story-panel>
+  <div class:list={[
+    'grid gap-5 lg:grid-cols-[0.98fr_1.02fr] lg:items-stretch',
+    reverse ? 'lg:[&>*:first-child]:order-2' : '',
+  ]}>
+    <div class:list={['relative overflow-hidden rounded-[1.75rem] border border-black/5 bg-gradient-to-br shadow-sm dark:border-white/10 md:rounded-[2rem]', toneClass]}>
+      <div class="om-tech-lines"></div>
+      <img src={withBase(image)} alt={title} class="h-56 w-full object-cover md:h-72" loading="lazy" />
+      <div class="relative z-[1] p-5 md:p-7">
+        <p class="text-xs font-semibold tracking-[0.22em] text-amber-700 dark:text-amber-200">{eyebrow}</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white md:text-3xl">{title}</h2>
+        <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 md:text-base">{desc}</p>
+        {href && (
+          <a href={withBase(href)} class="mt-6 inline-flex items-center rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white shadow-xl shadow-slate-950/15 transition motion-safe:hover:-translate-y-0.5 dark:bg-stone-50 dark:text-slate-950">{cta} →</a>
+        )}
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      {cards.map((card, index) => {
+        const body = (
+          <>
+            <div class="relative overflow-hidden border-b border-black/5 dark:border-white/10">
+              <img src={withBase(card.image)} alt={card.title} class="h-36 w-full object-cover transition duration-500 motion-safe:group-hover:scale-[1.02]" loading="lazy" />
+              {card.label && <span class="absolute left-4 top-4 rounded-full border border-white/70 bg-white/85 px-3 py-1 text-[11px] font-semibold tracking-[0.18em] text-amber-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-slate-950/60 dark:text-amber-200">{card.label}</span>}
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-slate-950 dark:text-white">{card.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{card.desc}</p>
+            </div>
+          </>
+        );
+        return card.href ? (
+          <a href={withBase(card.href)} class:list={[
+            'group overflow-hidden rounded-[1.5rem] border border-black/5 bg-white/70 shadow-sm transition motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg motion-safe:hover:shadow-slate-900/5 dark:border-white/10 dark:bg-white/5',
+            index === 0 && cards.length === 3 ? 'sm:col-span-2' : '',
+          ]}>{body}</a>
+        ) : (
+          <div class:list={[
+            'group overflow-hidden rounded-[1.5rem] border border-black/5 bg-white/70 shadow-sm dark:border-white/10 dark:bg-white/5',
+            index === 0 && cards.length === 3 ? 'sm:col-span-2' : '',
+          ]}>{body}</div>
+        );
+      })}
+    </div>
+  </div>
+</section>

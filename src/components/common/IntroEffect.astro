@@ -1,0 +1,84 @@
+---
+import { introConfig } from '../../config/intro';
+---
+
+{introConfig.enabled && (
+  <div
+    id="site-intro"
+    class="site-intro"
+    data-mode={introConfig.mode}
+    data-storage-key={introConfig.storageKey}
+    data-duration={introConfig.durationMs}
+    data-min-visible={introConfig.minVisibleMs}
+    aria-hidden="true"
+  >
+    <div class="site-intro__sky">
+      <div class="site-intro__moon" />
+      <div class="site-intro__orbit site-intro__orbit--one" />
+      <div class="site-intro__orbit site-intro__orbit--two" />
+      <div class="site-intro__particles" aria-hidden="true">
+        {Array.from({ length: 18 }).map((_, index) => (
+          <span style={`--i:${index}; --x:${(index * 37) % 100}; --y:${(index * 61) % 100};`} />
+        ))}
+      </div>
+      <div class="site-intro__content">
+        <p class="site-intro__eyebrow">WELCOME</p>
+        <p class="site-intro__title">{introConfig.title}</p>
+        <p class="site-intro__subtitle">{introConfig.subtitle}</p>
+      </div>
+      <button type="button" class="site-intro__skip" data-intro-skip>{introConfig.skipLabel}</button>
+    </div>
+  </div>
+)}
+
+{introConfig.enabled && (
+  <script is:inline>
+    (() => {
+      const intro = document.getElementById('site-intro');
+      if (!intro) return;
+
+      const mode = intro.dataset.mode || 'session';
+      const storageKey = intro.dataset.storageKey || 'site:intro';
+      const duration = Number(intro.dataset.duration || 2400);
+      const minVisible = Number(intro.dataset.minVisible || 900);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const storage = mode === 'once' ? window.localStorage : window.sessionStorage;
+
+      try {
+        if (mode !== 'always' && storage.getItem(storageKey) === 'seen') {
+          intro.remove();
+          return;
+        }
+      } catch {
+        // Storage can fail in privacy contexts. In that case, simply show once for this page load.
+      }
+
+      document.documentElement.classList.add('intro-active');
+
+      const finish = () => {
+        intro.classList.add('site-intro--hide');
+        document.documentElement.classList.remove('intro-active');
+
+        try {
+          if (mode !== 'always') storage.setItem(storageKey, 'seen');
+        } catch {
+          // Ignore storage errors.
+        }
+
+        window.setTimeout(() => {
+          intro.remove();
+        }, reduceMotion ? 80 : 520);
+      };
+
+      const skip = intro.querySelector('[data-intro-skip]');
+      skip?.addEventListener('click', finish, { once: true });
+
+      window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') finish();
+      }, { once: true });
+
+      window.setTimeout(finish, reduceMotion ? minVisible : duration);
+    })();
+  </script>
+)}
